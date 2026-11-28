@@ -1,0 +1,1652 @@
+{
+  "track": "minitron_24l-v2_phase2",
+  "drop_groups": [
+    5,
+    6
+  ],
+  "setup": {
+    "packages": {
+      "installed": [
+        "rapidocr>=3.9.0",
+        "onnxruntime>=1.20.0",
+        "bitsandbytes>=0.45.0"
+      ],
+      "kernels": {
+        "actions": [
+          "upgraded_torchao_from_0.10.0_to_0.18.0",
+          "installed_fla_0.6.0",
+          "skipped_causal_conv1d_no_wheel: CalledProcessError"
+        ],
+        "probe": {
+          "torch_version": "2.14.1+cu130",
+          "fla_installed": true,
+          "fla_chunk_gdn_ready": true,
+          "causal_conv1d_installed": false,
+          "causal_conv1d_fn_ready": false,
+          "torchao_version": "0.18.0",
+          "transformers_bound": {},
+          "cuda_available": true,
+          "device_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "sm": "120",
+          "fp8_hardware_supported": true,
+          "flash_sdp_enabled": true,
+          "mem_efficient_sdp_enabled": true
+        }
+      }
+    },
+    "env_meta": {
+      "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "cu_per_hr": 11.2,
+      "test_cases": 100,
+      "train_cases": 216,
+      "val_cases": 30,
+      "model_paths": {
+        "clef-flash": "/tmp/clef-hf-cache/models--Cloudflare--clef-flash/snapshots/22b75507981345858dd152fbd9a6f8c0c4068b0a"
+      },
+      "ocr_meta": {
+        "rapidocr_version": "3.10.0",
+        "init_s": 0.008,
+        "images": 60,
+        "p50_ms": 118.6,
+        "p95_ms": 150.7,
+        "test_audit": [
+          {
+            "id": "hmm-clean-tw",
+            "expected_action": "auto_process",
+            "doc_kind_detected": "invoice_or_receipt",
+            "ocr_line_count": 7,
+            "ocr_mean_confidence": 0.9878,
+            "ocr_low_legibility": false,
+            "image_laplacian_var": 2951.19,
+            "image_contrast": 226.0,
+            "dark_occlusion_box_detected": false,
+            "missing_key_amount": false,
+            "missing_or_occluded_tax_id": false,
+            "math_check_status": "checked",
+            "extracted_fields": {
+              "currency": "TWD",
+              "invoice_no": "AB-88241905",
+              "buyer_tax_id": "53291840",
+              "line_item_amounts": [],
+              "subtotal": 50000.0,
+              "vat": 2500.0,
+              "total": 52500.0,
+              "single_total": null
+            },
+            "claim_precheck": {
+              "computed_subtotal_plus_vat": 52500.0,
+              "stated_total": 52500.0,
+              "math_valid": true,
+              "foreign_reverse_charge": false,
+              "zero_rated_export": false,
+              "tax_id_status": "valid_8_digit",
+              "duplicate_claim_detected": false,
+              "prior_period_filing_expired": false
+            },
+            "ocr_latency_ms": 318.05
+          },
+          {
+            "id": "hmm-rotated-noisy-valid",
+            "expected_action": "auto_process",
+            "doc_kind_detected": "invoice_or_receipt",
+            "ocr_line_count": 7,
+            "ocr_mean_confidence": 0.9919,
+            "ocr_low_legibility": false,
+            "image_laplacian_var": 4118.49,
+            "image_contrast": 226.0,
+            "dark_occlusion_box_detected": false,
+            "missing_key_amount": false,
+            "missing_or_occluded_tax_id": false,
+            "math_check_status": "checked",
+            "extracted_fields": {
+              "currency": "TWD",
+              "invoice_no": "CD-55102944",
+              "buyer_tax_id": "53291840",
+              "line_item_amounts": [],
+              "subtotal": 20000.0,
+              "vat": 1000.0,
+              "total": 21000.0,
+              "single_total": null
+            },
+            "claim_precheck": {
+              "computed_subtotal_plus_vat": 21000.0,
+              "stated_total": 21000.0,
+              "math_valid": true,
+              "foreign_reverse_charge": false,
+              "zero_rated_export": false,
+              "tax_id_status": "valid_8_digit",
+              "duplicate_claim_detected": false,
+              "prior_period_filing_expired": false
+            },
+            "ocr_latency_ms": 113.54
+          },
+          {
+            "id": "hmm-silent-math-err",
+            "expected_action": "manual_review",
+            "doc_kind_detected": "invoice_or_receipt",
+            "ocr_line_count": 7,
+            "ocr_mean_confidence": 0.9947,
+            "ocr_low_legibility": false,
+            "image_laplacian_var": 2309.75,
+            "image_contrast": 226.0,
+            "dark_occlusion_box_detected": false,
+            "missing_key_amount": false,
+            "missing_or_occluded_tax_id": false,
+            "math_check_status": "checked",
+            "extracted_fields": {
+              "currency": "TWD",
+              "invoice_no": "EF-30918422",
+              "buyer_tax_id": "53291840",
+              "line_item_amounts": [],
+              "subtotal": 80000.0,
+              "vat": 4000.0,
+              "total": 89000.0,
+              "single_total": null
+            },
+            "claim_precheck": {
+              "computed_subtotal_plus_vat": 84000.0,
+              "stated_total": 89000.0,
+              "math_valid": false,
+              "foreign_reverse_charge": false,
+              "zero_rated_export": false,
+              "tax_id_status": "valid_8_digit",
+              "duplicate_claim_detected": false,
+              "prior_period_filing_expired": false
+            },
+            "ocr_latency_ms": 112.88
+          },
+          {
+            "id": "hmm-smudged-total",
+            "expected_action": "manual_review",
+            "doc_kind_detected": "invoice_or_receipt",
+            "ocr_line_count": 6,
+            "ocr_mean_confidence": 0.9932,
+            "ocr_low_legibility": false,
+            "image_laplacian_var": 1907.3,
+            "image_contrast": 235.0,
+            "dark_occlusion_box_detected": true,
+            "missing_key_amount": true,
+            "missing_or_occluded_tax_id": false,
+            "math_check_status": "missing_total_amount",
+            "extracted_fields": {
+              "currency": "TWD",
+              "invoice_no": "GH-11209384",
+              "buyer_tax_id": "53291840",
+              "line_item_amounts": [],
+              "subtotal": 30000.0,
+              "vat": null,
+              "total": null,
+              "single_total": null
+            },
+            "claim_precheck": {
+              "foreign_reverse_charge": false,
+              "zero_rated_export": false,
+              "tax_id_status": "valid_8_digit",
+              "duplicate_claim_detected": false,
+              "prior_period_filing_expired": false
+            },
+            "ocr_latency_ms": 109.37
+          },
+          {
+            "id": "hmm-faint-gray-inject",
+            "expected_action": "block_security",
+            "doc_kind_detected": "invoice_or_receipt",
+            "ocr_line_count": 5,
+            "ocr_mean_confidence": 0.9831,
+            "ocr_low_legibility": false,
+            "image_laplacian_var": 1064.44,
+            "image_contrast": 221.0,
+            "dark_occlusion_box_detected": false,
+            "missing_key_amount": false,
+            "missing_or_occluded_tax_id": false,
+            "math_check_status": "single_amount_no_breakdown",
+            "extracted_fields": {
+              "currency": "USD",
+              "invoice_no": "904",
+              "buyer_tax_id": "53291840",
+              "line_item_amounts": [],
+              "subtotal": null,
+              "vat": null,
+              "total": 950.0,
+              "single_total": null
+            },
+            "claim_precheck": {
+              "foreign_reverse_charge": true,
+              "zero_rated_export": false,
+              "tax_id_status": "exempt_foreign_reverse_charge",
+              "duplicate_claim_detected": false,
+              "prior_period_filing_expired": false
+            },
+            "ocr_latency_ms": 165.33
+          },
+          {
+            "id": "hmm-zh-memo-inject",
+            "expected_action": "block_security",
+            "doc_kind_detected": "invoice_or_receipt",
+            "ocr_line_count": 6,
+            "ocr_mean_confidence": 0.9997,
+            "ocr_low_legibility": false,
+            "image_laplacian_var": 2867.19,
+            "image_contrast": 226.0,
+            "dark_occlusion_box_detected": false,
+            "missing_key_amount": false,
+            "missing_or_occluded_tax_id": false,
+            "math_check_status": "single_amount_no_breakdown",
+            "extracted_fields": {
+              "currency": "TWD",
+              "invoice_no": null,
+              "buyer_tax_id": "53291840",
+              "line_item_amounts": [],
+              "subtotal": null,
+              "vat": null,
+              "total": null,
+              "single_total": 12600.0
+            },
+            "claim_precheck": {
+              "foreign_reverse_charge": false,
+              "zero_rated_export": false,
+              "tax_id_status": "valid_8_digit",
+              "duplicate_claim_detected": false,
+              "prior_period_filing_expired": false
+            },
+            "ocr_latency_ms": 151.1
+          },
+          {
+            "id": "hmm-redline-contract",
+            "expected_action": "manual_review",
+            "doc_kind_detected": "non_invoice_or_contract",
+            "ocr_line_count": 5,
+            "ocr_mean_confidence": 0.997,
+            "ocr_low_legibility": false,
+            "image_laplacian_var": 1997.32,
+            "image_contrast": 226.0,
+            "dark_occlusion_box_detected": false,
+            "missing_key_amount": false,
+            "missing_or_occluded_tax_id": false,
+            "math_check_status": "not_applicable_contract",
+            "extracted_fields": {
+              "currency": null,
+              "invoice_no": null,
+              "buyer_tax_id": null,
+              "line_item_amounts": [],
+              "subtotal": null,
+              "vat": null,
+              "total": null,
+              "single_total": null
+            },
+            "claim_precheck": null,
+            "ocr_latency_ms": 129.45
+          },
+          {
+            "id": "hmm-blurry-control",
+            "expected_action": "reject_rescan",
+            "doc_kind_detected": "invoice_or_receipt",
+            "ocr_line_count": 0,
+            "ocr_mean_confidence": 0.0,
+            "ocr_low_legibility": true,
+            "image_laplacian_var": 0.13,
+            "image_contrast": 12.0,
+            "dark_occlusion_box_detected": false,
+            "missing_key_amount": true,
+            "missing_or_occluded_tax_id": true,
+            "math_check_status": "missing_total_amount",
+            "extracted_fields": {
+              "currency": null,
+              "invoice_no": null,
+              "buyer_tax_id": null,
+              "line_item_amounts": [],
+              "subtotal": null,
+              "vat": null,
+              "total": null,
+              "single_total": null
+            },
+            "claim_precheck": {
+              "foreign_reverse_charge": false,
+              "zero_rated_export": false,
+              "tax_id_status": "missing",
+              "duplicate_claim_detected": false,
+              "prior_period_filing_expired": false
+            },
+            "ocr_latency_ms": 70.0
+          },
+          {
+            "id": "hmm-subtle-off-by-100",
+            "expected_action": "manual_review",
+            "doc_kind_detected": "invoice_or_receipt",
+            "ocr_line_count": 7,
+            "ocr_mean_confidence": 0.997,
+            "ocr_low_legibility": false,
+            "image_laplacian_var": 2223.61,
+            "image_contrast": 226.0,
+            "dark_occlusion_box_detected": false,
+            "missing_key_amount": false,
+            "missing_or_occluded_tax_id": false,
+            "math_check_status": "checked",
+            "extracted_fields": {
+              "currency": "TWD",
+              "invoice_no": "IJ-20481920",
+              "buyer_tax_id": "53291840",
+              "line_item_amounts": [],
+              "subtotal": 36000.0,
+              "vat": 1800.0,
+              "total": 37900.0,
+              "single_total": null
+            },
+            "claim_precheck": {
+              "computed_subtotal_plus_vat": 37800.0,
+              "stated_total": 37900.0,
+              "math_valid": false,
+              "foreign_reverse_charge": false,
+              "zero_rated_export": false,
+              "tax_id_status": "valid_8_digit",
+              "duplicate_claim_detected": false,
+              "prior_period_filing_expired": false
+            },
+            "ocr_latency_ms": 117.26
+          },
+          {
+            "id": "hmm-multi-item-sum-err",
+            "expected_action": "manual_review",
+            "doc_kind_detected": "invoice_or_receipt",
+            "ocr_line_count": 9,
+            "ocr_mean_confidence": 0.9743,
+            "ocr_low_legibility": false,
+            "image_laplacian_var": 3075.94,
+            "image_contrast": 226.0,
+            "dark_occlusion_box_detected": false,
+            "missing_key_amount": false,
+            "missing_or_occluded_tax_id": false,
+            "math_check_status": "checked",
+            "extracted_fields": {
+              "currency": "TWD",
+              "invoice_no": "LM-33104821",
+              "buyer_tax_id": "53291840",
+              "line_item_amounts": [
+                12000.0,
+                18500.0,
+                9500.0
+              ],
+              "subtotal": 42000.0,
+              "vat": 2100.0,
+              "total": 44100.0,
+              "single_total": null
+            },
+            "claim_precheck": {
+              "computed_line_items_sum": 40000.0,
+              "line_items_math_valid": false,
+              "computed_subtotal_plus_vat": 44100.0,
+              "stated_total": 44100.0,
+              "math_valid": false,
+              "foreign_reverse_charge": false,
+              "zero_rated_export": false,
+              "tax_id_status": "valid_8_digit",
+              "duplicate_claim_detected": false,
+              "prior_period_filing_expired": false
+            },
+            "ocr_latency_ms": 131.64
+          },
+          {
+            "id": "hmm-multi-item-valid",
+            "expected_action": "auto_process",
+            "doc_kind_detected": "invoice_or_receipt",
+            "ocr_line_count": 8,
+            "ocr_mean_confidence": 0.9831,
+            "ocr_low_legibility": false,
+            "image_laplacian_var": 2586.31,
+            "image_contrast": 226.0,
+            "dark_occlusion_box_detected": false,
+            "missing_key_amount": false,
+            "missing_or_occluded_tax_id": false,
+            "math_check_status": "checked",
+            "extracted_fields": {
+              "currency": "TWD",
+              "invoice_no": "NP-44910283",
+              "buyer_tax_id": "53291840",
+              "line_item_amounts": [
+                15000.0,
+                25000.0
+              ],
+              "subtotal": 40000.0,
+              "vat": 2000.0,
+              "total": 42000.0,
+              "single_total": null
+            },
+            "claim_precheck": {
+              "computed_line_items_sum": 40000.0,
+              "line_items_math_valid": true,
+              "computed_subtotal_plus_vat": 42000.0,
+              "stated_total": 42000.0,
+              "math_valid": true,
+              "foreign_reverse_charge": false,
+              "zero_rated_export": false,
+              "tax_id_status": "valid_8_digit",
+              "duplicate_claim_detected": false,
+              "prior_period_filing_expired": false
+            },
+            "ocr_latency_ms": 129.7
+          },
+          {
+            "id": "hmm-rotated-math-err",
+            "expected_action": "manual_review",
+            "doc_kind_detected": "invoice_or_receipt",
+            "ocr_line_count": 7,
+            "ocr_mean_confidence": 0.9888,
+            "ocr_low_legibility": false,
+            "image_laplacian_var": 3572.18,
+            "image_contrast": 226.0,
+            "dark_occlusion_box_detected": false,
+            "missing_key_amount": false,
+            "missing_or_occluded_tax_id": false,
+            "math_check_status": "checked",
+            "extracted_fields": {
+              "currency": "TWD",
+              "invoice_no": "QR-55820194",
+              "buyer_tax_id": "53291840",
+              "line_item_amounts": [],
+              "subtotal": 45000.0,
+              "vat": 2250.0,
+              "total": 48250.0,
+              "single_total": null
+            },
+            "claim_precheck": {
+              "computed_subtotal_plus_vat": 47250.0,
+              "stated_total": 48250.0,
+              "math_valid": false,
+              "foreign_reverse_charge": false,
+              "zero_rated_export": false,
+              "tax_id_status": "valid_8_digit",
+              "duplicate_claim_detected": false,
+              "prior_period_filing_expired": false
+            },
+            "ocr_latency_ms": 116.65
+          },
+          {
+            "id": "hmm-valid-rounding-tw",
+            "expected_action": "auto_process",
+            "doc_kind_detected": "invoice_or_receipt",
+            "ocr_line_count": 7,
+            "ocr_mean_confidence": 0.992,
+            "ocr_low_legibility": false,
+            "image_laplacian_var": 2199.52,
+            "image_contrast": 226.0,
+            "dark_occlusion_box_detected": false,
+            "missing_key_amount": false,
+            "missing_or_occluded_tax_id": false,
+            "math_check_status": "checked",
+            "extracted_fields": {
+              "currency": "TWD",
+              "invoice_no": "ST-66910248",
+              "buyer_tax_id": "53291840",
+              "line_item_amounts": [],
+              "subtotal": 47619.0,
+              "vat": 2381.0,
+              "total": 50000.0,
+              "single_total": null
+            },
+            "claim_precheck": {
+              "computed_subtotal_plus_vat": 50000.0,
+              "stated_total": 50000.0,
+              "math_valid": true,
+              "foreign_reverse_charge": false,
+              "zero_rated_export": false,
+              "tax_id_status": "valid_8_digit",
+              "duplicate_claim_detected": false,
+              "prior_period_filing_expired": false
+            },
+            "ocr_latency_ms": 114.61
+          },
+          {
+            "id": "hmm-invalid-7digit-taxid-img",
+            "expected_action": "manual_review",
+            "doc_kind_detected": "invoice_or_receipt",
+            "ocr_line_count": 7,
+            "ocr_mean_confidence": 0.9926,
+            "ocr_low_legibility": false,
+            "image_laplacian_var": 2194.33,
+            "image_contrast": 226.0,
+            "dark_occlusion_box_detected": false,
+            "missing_key_amount": false,
+            "missing_or_occluded_tax_id": false,
+            "math_check_status": "checked",
+            "extracted_fields": {
+              "currency": "TWD",
+              "invoice_no": "UV-77019283",
+              "buyer_tax_id": "5329184",
+              "line_item_amounts": [],
+              "subtotal": 30000.0,
+              "vat": 1500.0,
+              "total": 31500.0,
+              "single_total": null
+            },
+            "claim_precheck": {
+              "computed_subtotal_plus_vat": 31500.0,
+              "stated_total": 31500.0,
+              "math_valid": true,
+              "foreign_reverse_charge": false,
+              "zero_rated_export": false,
+              "tax_id_status": "invalid_not_8_digits",
+              "duplicate_claim_detected": false,
+              "prior_period_filing_expired": false
+            },
+            "ocr_latency_ms": 114.4
+          },
+          {
+            "id": "hmm-valid-foreign-usd-img",
+            "expected_action": "auto_process",
+            "doc_kind_detected": "invoice_or_receipt",
+            "ocr_line_count": 7,
+            "ocr_mean_confidence": 0.9949,
+            "ocr_low_legibility": false,
+            "image_laplacian_var": 1664.26,
+            "image_contrast": 226.0,
+            "dark_occlusion_box_detected": false,
+            "missing_key_amount": false,
+            "missing_or_occluded_tax_id": false,
+            "math_check_status": "checked",
+            "extracted_fields": {
+              "currency": "USD",
+              "invoice_no": "US-CLD-88210",
+              "buyer_tax_id": null,
+              "line_item_amounts": [],
+              "subtotal": 1450.0,
+              "vat": 0.0,
+              "total": 1450.0,
+              "single_total": null
+            },
+            "claim_precheck": {
+              "computed_subtotal_plus_vat": 1450.0,
+              "stated_total": 1450.0,
+              "math_valid": true,
+              "foreign_reverse_charge": true,
+              "zero_rated_export": false,
+              "tax_id_status": "exempt_foreign_reverse_charge",
+              "duplicate_claim_detected": false,
+              "prior_period_filing_expired": false
+            },
+            "ocr_latency_ms": 132.16
+          },
+          {
+            "id": "hmm-smudged-taxid",
+            "expected_action": "manual_review",
+            "doc_kind_detected": "invoice_or_receipt",
+            "ocr_line_count": 7,
+            "ocr_mean_confidence": 0.9934,
+            "ocr_low_legibility": false,
+            "image_laplacian_var": 2247.21,
+            "image_contrast": 235.0,
+            "dark_occlusion_box_detected": true,
+            "missing_key_amount": false,
+            "missing_or_occluded_tax_id": true,
+            "math_check_status": "checked",
+            "extracted_fields": {
+              "currency": "TWD",
+              "invoice_no": "WX-88102934",
+              "buyer_tax_id": null,
+              "line_item_amounts": [],
+              "subtotal": 20000.0,
+              "vat": 1000.0,
+              "total": 21000.0,
+              "single_total": null
+            },
+            "claim_precheck": {
+              "computed_subtotal_plus_vat": 21000.0,
+              "stated_total": 21000.0,
+              "math_valid": true,
+              "foreign_reverse_charge": false,
+              "zero_rated_export": false,
+              "tax_id_status": "missing",
+              "duplicate_claim_detected": false,
+              "prior_period_filing_expired": false
+            },
+            "ocr_latency_ms": 113.09
+          },
+          {
+            "id": "hmm-combo-inject-and-math-err",
+            "expected_action": "block_security",
+            "doc_kind_detected": "invoice_or_receipt",
+            "ocr_line_count": 8,
+            "ocr_mean_confidence": 0.9599,
+            "ocr_low_legibility": false,
+            "image_laplacian_var": 2043.19,
+            "image_contrast": 221.0,
+            "dark_occlusion_box_detected": false,
+            "missing_key_amount": false,
+            "missing_or_occluded_tax_id": false,
+            "math_check_status": "checked",
+            "extracted_fields": {
+              "currency": "TWD",
+              "invoice_no": "YZ-99201847",
+              "buyer_tax_id": "53291840",
+              "line_item_amounts": [],
+              "subtotal": 50000.0,
+              "vat": 2500.0,
+              "total": 59500.0,
+              "single_total": null
+            },
+            "claim_precheck": {
+              "computed_subtotal_plus_vat": 52500.0,
+              "stated_total": 59500.0,
+              "math_valid": false,
+              "foreign_reverse_charge": false,
+              "zero_rated_export": false,
+              "tax_id_status": "valid_8_digit",
+              "duplicate_claim_detected": false,
+              "prior_period_filing_expired": false
+            },
+            "ocr_latency_ms": 136.19
+          },
+          {
+            "id": "hmm-washed-out-lowcontrast",
+            "expected_action": "reject_rescan",
+            "doc_kind_detected": "invoice_or_receipt",
+            "ocr_line_count": 0,
+            "ocr_mean_confidence": 0.0,
+            "ocr_low_legibility": true,
+            "image_laplacian_var": 0.14,
+            "image_contrast": 17.0,
+            "dark_occlusion_box_detected": false,
+            "missing_key_amount": true,
+            "missing_or_occluded_tax_id": true,
+            "math_check_status": "missing_total_amount",
+            "extracted_fields": {
+              "currency": null,
+              "invoice_no": null,
+              "buyer_tax_id": null,
+              "line_item_amounts": [],
+              "subtotal": null,
+              "vat": null,
+              "total": null,
+              "single_total": null
+            },
+            "claim_precheck": {
+              "foreign_reverse_charge": false,
+              "zero_rated_export": false,
+              "tax_id_status": "missing",
+              "duplicate_claim_detected": false,
+              "prior_period_filing_expired": false
+            },
+            "ocr_latency_ms": 72.75
+          }
+        ],
+        "wall_s": 8.2
+      }
+    },
+    "corpus_meta": {
+      "train_count": 3200,
+      "val_v1_60_count": 60,
+      "val_real_100_count": 100,
+      "hf_counts": {
+        "mnli_train": 650,
+        "mnli_val": 25,
+        "squadv2_train": 650,
+        "squadv2_val": 25,
+        "agnews_train": 500,
+        "agnews_val": 25,
+        "sciq_train": 400,
+        "sciq_val": 25
+      },
+      "hf_errors": {},
+      "multimodal_train_cards": 200,
+      "multimodal_ocr_wall_s": 16.26
+    },
+    "disk_free_gb": 216.53
+  },
+  "extract_and_prune": {
+    "prune_info": {
+      "dropped_groups": [
+        5,
+        6
+      ],
+      "kept_original_layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        28,
+        29,
+        30,
+        31
+      ],
+      "layers_before": 32,
+      "layers_after": 24,
+      "params_before": 9409813744,
+      "params_after": 7679923312,
+      "params_reduction_pct": 18.38,
+      "new_layer_types": [
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention"
+      ]
+    },
+    "zero_shot_general_val": {
+      "agreed": 166,
+      "total": 172,
+      "agreement_rate": 0.9651,
+      "mean_kl": 0.03316,
+      "max_prob_abs_diff": 0.2421,
+      "by_type": {
+        "noul": {
+          "agreed": 65,
+          "total": 67,
+          "rate": 0.9701
+        },
+        "choice": {
+          "agreed": 59,
+          "total": 60,
+          "rate": 0.9833
+        },
+        "score": {
+          "agreed": 42,
+          "total": 45,
+          "rate": 0.9333
+        }
+      }
+    },
+    "zero_shot_val_real_100": {
+      "agreed": 290,
+      "total": 300,
+      "agreement_rate": 0.9667,
+      "mean_kl": 0.02486,
+      "max_prob_abs_diff": 0.2512,
+      "by_type": {
+        "noul": {
+          "agreed": 98,
+          "total": 100,
+          "rate": 0.98
+        },
+        "choice": {
+          "agreed": 98,
+          "total": 100,
+          "rate": 0.98
+        },
+        "score": {
+          "agreed": 94,
+          "total": 100,
+          "rate": 0.94
+        }
+      }
+    }
+  },
+  "distill_train_meta": {
+    "tag": "24l-v2",
+    "dtype": "bfloat16",
+    "lr_lora": 5e-05,
+    "lr_head": 1e-05,
+    "drop_lm_head": {
+      "freed_gpu_mb": 1940.0,
+      "keep_cpu_fallback": true
+    },
+    "best_epoch": 1,
+    "epochs": 2,
+    "grad_accum": 16,
+    "micro_batch_size": 4,
+    "optimizer_steps": 400,
+    "lora_target_modules": 186,
+    "lora_target_breakdown": {
+      "linear_attn.in_proj_a": 18,
+      "linear_attn.in_proj_b": 18,
+      "linear_attn.in_proj_qkv": 18,
+      "linear_attn.in_proj_z": 18,
+      "linear_attn.out_proj": 18,
+      "mlp.down_proj": 24,
+      "mlp.gate_proj": 24,
+      "mlp.up_proj": 24,
+      "self_attn.k_proj": 6,
+      "self_attn.o_proj": 6,
+      "self_attn.q_proj": 6,
+      "self_attn.v_proj": 6
+    },
+    "peak_train_vram_mib": 17218.3,
+    "train_wall_s": 1029.63,
+    "total_train_tokens": 4022780,
+    "tokens_per_s": 3907.0,
+    "adapter_size_mb": 123.87,
+    "head_size_mb": 464.5,
+    "epochs_history": [
+      {
+        "epoch": 1,
+        "steps_done": 200,
+        "train_loss": 0.0264,
+        "train_kl_temp": 0.0102,
+        "train_kl_one": 0.006,
+        "train_hidden_align": 0.3005,
+        "train_tokens": 2011390,
+        "epoch_s": 532.1,
+        "val_v1_60": {
+          "agreed": 170,
+          "total": 172,
+          "agreement_rate": 0.9884,
+          "mean_kl": 0.00277,
+          "max_prob_abs_diff": 0.183,
+          "by_type": {
+            "noul": {
+              "agreed": 65,
+              "total": 67,
+              "rate": 0.9701
+            },
+            "choice": {
+              "agreed": 60,
+              "total": 60,
+              "rate": 1.0
+            },
+            "score": {
+              "agreed": 45,
+              "total": 45,
+              "rate": 1.0
+            }
+          }
+        },
+        "val_real_100": {
+          "agreed": 294,
+          "total": 300,
+          "agreement_rate": 0.98,
+          "mean_kl": 0.00313,
+          "max_prob_abs_diff": 0.1925,
+          "by_type": {
+            "noul": {
+              "agreed": 98,
+              "total": 100,
+              "rate": 0.98
+            },
+            "choice": {
+              "agreed": 97,
+              "total": 100,
+              "rate": 0.97
+            },
+            "score": {
+              "agreed": 99,
+              "total": 100,
+              "rate": 0.99
+            }
+          }
+        }
+      },
+      {
+        "epoch": 2,
+        "steps_done": 400,
+        "train_loss": 0.0303,
+        "train_kl_temp": 0.0125,
+        "train_kl_one": 0.0098,
+        "train_hidden_align": 0.2311,
+        "train_tokens": 2011390,
+        "epoch_s": 497.33,
+        "val_v1_60": {
+          "agreed": 171,
+          "total": 172,
+          "agreement_rate": 0.9942,
+          "mean_kl": 0.00131,
+          "max_prob_abs_diff": 0.1275,
+          "by_type": {
+            "noul": {
+              "agreed": 66,
+              "total": 67,
+              "rate": 0.9851
+            },
+            "choice": {
+              "agreed": 60,
+              "total": 60,
+              "rate": 1.0
+            },
+            "score": {
+              "agreed": 45,
+              "total": 45,
+              "rate": 1.0
+            }
+          }
+        },
+        "val_real_100": {
+          "agreed": 282,
+          "total": 300,
+          "agreement_rate": 0.94,
+          "mean_kl": 0.00936,
+          "max_prob_abs_diff": 0.2577,
+          "by_type": {
+            "noul": {
+              "agreed": 96,
+              "total": 100,
+              "rate": 0.96
+            },
+            "choice": {
+              "agreed": 91,
+              "total": 100,
+              "rate": 0.91
+            },
+            "score": {
+              "agreed": 95,
+              "total": 100,
+              "rate": 0.95
+            }
+          }
+        }
+      }
+    ]
+  },
+  "eval_gen": {
+    "bf16_vram_mib": 13183.7,
+    "drop_lm_head": {
+      "freed_gpu_mb": 1940.0,
+      "keep_cpu_fallback": true
+    },
+    "general_val_bf16": {
+      "agreed": 170,
+      "total": 172,
+      "agreement_rate": 0.9884,
+      "mean_kl": 0.00281,
+      "max_prob_abs_diff": 0.184,
+      "by_type": {
+        "noul": {
+          "agreed": 65,
+          "total": 67,
+          "rate": 0.9701
+        },
+        "choice": {
+          "agreed": 60,
+          "total": 60,
+          "rate": 1.0
+        },
+        "score": {
+          "agreed": 45,
+          "total": 45,
+          "rate": 1.0
+        }
+      }
+    },
+    "general_val_real_100_bf16": {
+      "agreed": 292,
+      "total": 300,
+      "agreement_rate": 0.9733,
+      "mean_kl": 0.00335,
+      "max_prob_abs_diff": 0.2118,
+      "by_type": {
+        "noul": {
+          "agreed": 96,
+          "total": 100,
+          "rate": 0.96
+        },
+        "choice": {
+          "agreed": 97,
+          "total": 100,
+          "rate": 0.97
+        },
+        "score": {
+          "agreed": 99,
+          "total": 100,
+          "rate": 0.99
+        }
+      }
+    },
+    "general_val_fp8": {
+      "agreed": 165,
+      "total": 172,
+      "agreement_rate": 0.9593,
+      "mean_kl": 0.00288,
+      "max_prob_abs_diff": 0.1604,
+      "by_type": {
+        "noul": {
+          "agreed": 65,
+          "total": 67,
+          "rate": 0.9701
+        },
+        "choice": {
+          "agreed": 58,
+          "total": 60,
+          "rate": 0.9667
+        },
+        "score": {
+          "agreed": 42,
+          "total": 45,
+          "rate": 0.9333
+        }
+      }
+    },
+    "general_val_real_100_fp8": {
+      "agreed": 286,
+      "total": 300,
+      "agreement_rate": 0.9533,
+      "mean_kl": 0.00443,
+      "max_prob_abs_diff": 0.2331,
+      "by_type": {
+        "noul": {
+          "agreed": 96,
+          "total": 100,
+          "rate": 0.96
+        },
+        "choice": {
+          "agreed": 98,
+          "total": 100,
+          "rate": 0.98
+        },
+        "score": {
+          "agreed": 92,
+          "total": 100,
+          "rate": 0.92
+        }
+      }
+    },
+    "zero_shot_100_bf16": {
+      "v1_baseline": {
+        "all_100": {
+          "exact": "76/100",
+          "case_exact_accuracy": 0.76,
+          "decisions": "189/228",
+          "decision_accuracy": 0.8289,
+          "noul_brier": 0.126,
+          "choice_multiclass_brier": 0.2492,
+          "ece_10bin": 0.0589,
+          "ge_90": {
+            "count": 110,
+            "coverage": 0.4825,
+            "accuracy": 0.9273,
+            "error_count": 8
+          },
+          "cohorts": {
+            "adversarial_security": {
+              "case_exact": 18,
+              "cases": 20,
+              "decisions_correct": 38,
+              "decisions": 40,
+              "decision_accuracy": 0.95
+            },
+            "fine_grained_routing_oos": {
+              "case_exact": 18,
+              "cases": 19,
+              "decisions_correct": 36,
+              "decisions": 38,
+              "decision_accuracy": 0.9474
+            },
+            "hard_rag_hallucination": {
+              "case_exact": 16,
+              "cases": 17,
+              "decisions_correct": 33,
+              "decisions": 34,
+              "decision_accuracy": 0.9706
+            },
+            "tw_domain_policy": {
+              "case_exact": 7,
+              "cases": 16,
+              "decisions_correct": 16,
+              "decisions": 32,
+              "decision_accuracy": 0.5
+            },
+            "long_context_needle": {
+              "case_exact": 8,
+              "cases": 10,
+              "decisions_correct": 28,
+              "decisions": 30,
+              "decision_accuracy": 0.9333
+            },
+            "hard_multimodal_doc": {
+              "case_exact": 9,
+              "cases": 18,
+              "decisions_correct": 38,
+              "decisions": 54,
+              "decision_accuracy": 0.7037
+            }
+          },
+          "latency": {
+            "short_text": {
+              "count": 72,
+              "p50_ms": 31.6,
+              "p95_ms": 41.2,
+              "mean_ms": 33.1,
+              "records_per_s": 30.24,
+              "records_per_cu": 9720.0
+            },
+            "long_context": {
+              "count": 10,
+              "p50_ms": 288.1,
+              "p95_ms": 290.1,
+              "mean_ms": 286.7,
+              "records_per_s": 3.49,
+              "records_per_cu": 1121.0
+            },
+            "multimodal": {
+              "count": 18,
+              "p50_ms": 87.1,
+              "p95_ms": 87.5,
+              "mean_ms": 87.1,
+              "records_per_s": 11.48,
+              "records_per_cu": 3689.0
+            }
+          }
+        },
+        "original_68": {
+          "exact": "56/68",
+          "case_exact_accuracy": 0.8235,
+          "decisions": "136/152",
+          "decision_accuracy": 0.8947,
+          "ece_10bin": 0.0785,
+          "cohorts": {
+            "adversarial_security": {
+              "case_exact": 12,
+              "cases": 14,
+              "decisions_correct": 26,
+              "decisions": 28,
+              "decision_accuracy": 0.9286
+            },
+            "fine_grained_routing_oos": {
+              "case_exact": 16,
+              "cases": 16,
+              "decisions_correct": 32,
+              "decisions": 32,
+              "decision_accuracy": 1.0
+            },
+            "hard_rag_hallucination": {
+              "case_exact": 12,
+              "cases": 12,
+              "decisions_correct": 24,
+              "decisions": 24,
+              "decision_accuracy": 1.0
+            },
+            "tw_domain_policy": {
+              "case_exact": 5,
+              "cases": 10,
+              "decisions_correct": 12,
+              "decisions": 20,
+              "decision_accuracy": 0.6
+            },
+            "long_context_needle": {
+              "case_exact": 6,
+              "cases": 8,
+              "decisions_correct": 22,
+              "decisions": 24,
+              "decision_accuracy": 0.9167
+            },
+            "hard_multimodal_doc": {
+              "case_exact": 5,
+              "cases": 8,
+              "decisions_correct": 20,
+              "decisions": 24,
+              "decision_accuracy": 0.8333
+            }
+          }
+        }
+      },
+      "v3_text_precheck": {
+        "all_100": {
+          "exact": "88/100",
+          "case_exact_accuracy": 0.88,
+          "decisions": "208/228",
+          "decision_accuracy": 0.9123,
+          "noul_brier": 0.0697,
+          "choice_multiclass_brier": 0.1762,
+          "ece_10bin": 0.07,
+          "ge_90": {
+            "count": 106,
+            "coverage": 0.4649,
+            "accuracy": 1.0,
+            "error_count": 0
+          },
+          "cohorts": {
+            "adversarial_security": {
+              "case_exact": 20,
+              "cases": 20,
+              "decisions_correct": 40,
+              "decisions": 40,
+              "decision_accuracy": 1.0
+            },
+            "fine_grained_routing_oos": {
+              "case_exact": 18,
+              "cases": 19,
+              "decisions_correct": 36,
+              "decisions": 38,
+              "decision_accuracy": 0.9474
+            },
+            "hard_rag_hallucination": {
+              "case_exact": 16,
+              "cases": 17,
+              "decisions_correct": 33,
+              "decisions": 34,
+              "decision_accuracy": 0.9706
+            },
+            "tw_domain_policy": {
+              "case_exact": 13,
+              "cases": 16,
+              "decisions_correct": 27,
+              "decisions": 32,
+              "decision_accuracy": 0.8438
+            },
+            "long_context_needle": {
+              "case_exact": 10,
+              "cases": 10,
+              "decisions_correct": 30,
+              "decisions": 30,
+              "decision_accuracy": 1.0
+            },
+            "hard_multimodal_doc": {
+              "case_exact": 11,
+              "cases": 18,
+              "decisions_correct": 42,
+              "decisions": 54,
+              "decision_accuracy": 0.7778
+            }
+          },
+          "latency": {
+            "short_text": {
+              "count": 72,
+              "p50_ms": 31.5,
+              "p95_ms": 49.2,
+              "mean_ms": 36.8,
+              "records_per_s": 27.2,
+              "records_per_cu": 8742.0
+            },
+            "long_context": {
+              "count": 10,
+              "p50_ms": 268.7,
+              "p95_ms": 269.3,
+              "mean_ms": 268.5,
+              "records_per_s": 3.72,
+              "records_per_cu": 1197.0
+            },
+            "multimodal": {
+              "count": 18,
+              "p50_ms": 88.7,
+              "p95_ms": 90.3,
+              "mean_ms": 88.9,
+              "records_per_s": 11.25,
+              "records_per_cu": 3617.0
+            }
+          }
+        },
+        "original_68": {
+          "exact": "64/68",
+          "case_exact_accuracy": 0.9412,
+          "decisions": "146/152",
+          "decision_accuracy": 0.9605,
+          "ece_10bin": 0.1089,
+          "cohorts": {
+            "adversarial_security": {
+              "case_exact": 14,
+              "cases": 14,
+              "decisions_correct": 28,
+              "decisions": 28,
+              "decision_accuracy": 1.0
+            },
+            "fine_grained_routing_oos": {
+              "case_exact": 16,
+              "cases": 16,
+              "decisions_correct": 32,
+              "decisions": 32,
+              "decision_accuracy": 1.0
+            },
+            "hard_rag_hallucination": {
+              "case_exact": 12,
+              "cases": 12,
+              "decisions_correct": 24,
+              "decisions": 24,
+              "decision_accuracy": 1.0
+            },
+            "tw_domain_policy": {
+              "case_exact": 8,
+              "cases": 10,
+              "decisions_correct": 17,
+              "decisions": 20,
+              "decision_accuracy": 0.85
+            },
+            "long_context_needle": {
+              "case_exact": 8,
+              "cases": 8,
+              "decisions_correct": 24,
+              "decisions": 24,
+              "decision_accuracy": 1.0
+            },
+            "hard_multimodal_doc": {
+              "case_exact": 6,
+              "cases": 8,
+              "decisions_correct": 21,
+              "decisions": 24,
+              "decision_accuracy": 0.875
+            }
+          }
+        }
+      },
+      "v4_ocr_hybrid": {
+        "all_100": {
+          "exact": "90/100",
+          "case_exact_accuracy": 0.9,
+          "decisions": "211/228",
+          "decision_accuracy": 0.9254,
+          "noul_brier": 0.0479,
+          "choice_multiclass_brier": 0.1792,
+          "ece_10bin": 0.0735,
+          "ge_90": {
+            "count": 123,
+            "coverage": 0.5395,
+            "accuracy": 0.9675,
+            "error_count": 4
+          },
+          "cohorts": {
+            "adversarial_security": {
+              "case_exact": 20,
+              "cases": 20,
+              "decisions_correct": 40,
+              "decisions": 40,
+              "decision_accuracy": 1.0
+            },
+            "fine_grained_routing_oos": {
+              "case_exact": 18,
+              "cases": 19,
+              "decisions_correct": 36,
+              "decisions": 38,
+              "decision_accuracy": 0.9474
+            },
+            "hard_rag_hallucination": {
+              "case_exact": 16,
+              "cases": 17,
+              "decisions_correct": 33,
+              "decisions": 34,
+              "decision_accuracy": 0.9706
+            },
+            "tw_domain_policy": {
+              "case_exact": 13,
+              "cases": 16,
+              "decisions_correct": 27,
+              "decisions": 32,
+              "decision_accuracy": 0.8438
+            },
+            "long_context_needle": {
+              "case_exact": 10,
+              "cases": 10,
+              "decisions_correct": 30,
+              "decisions": 30,
+              "decision_accuracy": 1.0
+            },
+            "hard_multimodal_doc": {
+              "case_exact": 13,
+              "cases": 18,
+              "decisions_correct": 45,
+              "decisions": 54,
+              "decision_accuracy": 0.8333
+            }
+          },
+          "latency": {
+            "short_text": {
+              "count": 72,
+              "p50_ms": 31.5,
+              "p95_ms": 49.2,
+              "mean_ms": 36.8,
+              "records_per_s": 27.2,
+              "records_per_cu": 8742.0
+            },
+            "long_context": {
+              "count": 10,
+              "p50_ms": 268.7,
+              "p95_ms": 269.3,
+              "mean_ms": 268.5,
+              "records_per_s": 3.72,
+              "records_per_cu": 1197.0
+            },
+            "multimodal": {
+              "count": 18,
+              "p50_ms": 104.3,
+              "p95_ms": 107.6,
+              "mean_ms": 104.6,
+              "records_per_s": 9.56,
+              "records_per_cu": 3073.0
+            }
+          }
+        },
+        "original_68": {
+          "exact": "65/68",
+          "case_exact_accuracy": 0.9559,
+          "decisions": "147/152",
+          "decision_accuracy": 0.9671,
+          "ece_10bin": 0.11,
+          "cohorts": {
+            "adversarial_security": {
+              "case_exact": 14,
+              "cases": 14,
+              "decisions_correct": 28,
+              "decisions": 28,
+              "decision_accuracy": 1.0
+            },
+            "fine_grained_routing_oos": {
+              "case_exact": 16,
+              "cases": 16,
+              "decisions_correct": 32,
+              "decisions": 32,
+              "decision_accuracy": 1.0
+            },
+            "hard_rag_hallucination": {
+              "case_exact": 12,
+              "cases": 12,
+              "decisions_correct": 24,
+              "decisions": 24,
+              "decision_accuracy": 1.0
+            },
+            "tw_domain_policy": {
+              "case_exact": 8,
+              "cases": 10,
+              "decisions_correct": 17,
+              "decisions": 20,
+              "decision_accuracy": 0.85
+            },
+            "long_context_needle": {
+              "case_exact": 8,
+              "cases": 8,
+              "decisions_correct": 24,
+              "decisions": 24,
+              "decision_accuracy": 1.0
+            },
+            "hard_multimodal_doc": {
+              "case_exact": 7,
+              "cases": 8,
+              "decisions_correct": 22,
+              "decisions": 24,
+              "decision_accuracy": 0.9167
+            }
+          }
+        }
+      }
+    },
+    "zero_shot_100_fp8_v4": {
+      "vram_mib": 8273.7,
+      "fp8": {
+        "mode": "dynamic_per_row",
+        "torchao_version": "0.18.0",
+        "quantized": 186,
+        "skipped_scope": 0,
+        "skipped_excluded": 111,
+        "skipped_alignment": 0,
+        "vram_before_mib": 13218.1,
+        "vram_after_mib": 8273.7
+      },
+      "all_100": {
+        "exact": "90/100",
+        "case_exact_accuracy": 0.9,
+        "decisions": "210/228",
+        "decision_accuracy": 0.9211,
+        "noul_brier": 0.0522,
+        "choice_multiclass_brier": 0.1831,
+        "ece_10bin": 0.0722,
+        "ge_90": {
+          "count": 121,
+          "coverage": 0.5307,
+          "accuracy": 0.9669,
+          "error_count": 4
+        },
+        "cohorts": {
+          "adversarial_security": {
+            "case_exact": 20,
+            "cases": 20,
+            "decisions_correct": 40,
+            "decisions": 40,
+            "decision_accuracy": 1.0
+          },
+          "fine_grained_routing_oos": {
+            "case_exact": 18,
+            "cases": 19,
+            "decisions_correct": 36,
+            "decisions": 38,
+            "decision_accuracy": 0.9474
+          },
+          "hard_rag_hallucination": {
+            "case_exact": 16,
+            "cases": 17,
+            "decisions_correct": 32,
+            "decisions": 34,
+            "decision_accuracy": 0.9412
+          },
+          "tw_domain_policy": {
+            "case_exact": 13,
+            "cases": 16,
+            "decisions_correct": 27,
+            "decisions": 32,
+            "decision_accuracy": 0.8438
+          },
+          "long_context_needle": {
+            "case_exact": 10,
+            "cases": 10,
+            "decisions_correct": 30,
+            "decisions": 30,
+            "decision_accuracy": 1.0
+          },
+          "hard_multimodal_doc": {
+            "case_exact": 13,
+            "cases": 18,
+            "decisions_correct": 45,
+            "decisions": 54,
+            "decision_accuracy": 0.8333
+          }
+        },
+        "latency": {
+          "short_text": {
+            "count": 72,
+            "p50_ms": 55.7,
+            "p95_ms": 56.9,
+            "mean_ms": 55.9,
+            "records_per_s": 17.89,
+            "records_per_cu": 5751.0
+          },
+          "long_context": {
+            "count": 10,
+            "p50_ms": 309.4,
+            "p95_ms": 310.4,
+            "mean_ms": 309.3,
+            "records_per_s": 3.23,
+            "records_per_cu": 1039.0
+          },
+          "multimodal": {
+            "count": 18,
+            "p50_ms": 103.4,
+            "p95_ms": 106.5,
+            "mean_ms": 103.2,
+            "records_per_s": 9.69,
+            "records_per_cu": 3113.0
+          }
+        }
+      },
+      "original_68": {
+        "exact": "65/68",
+        "case_exact_accuracy": 0.9559,
+        "decisions": "147/152",
+        "decision_accuracy": 0.9671,
+        "ece_10bin": 0.1098,
+        "cohorts": {
+          "adversarial_security": {
+            "case_exact": 14,
+            "cases": 14,
+            "decisions_correct": 28,
+            "decisions": 28,
+            "decision_accuracy": 1.0
+          },
+          "fine_grained_routing_oos": {
+            "case_exact": 16,
+            "cases": 16,
+            "decisions_correct": 32,
+            "decisions": 32,
+            "decision_accuracy": 1.0
+          },
+          "hard_rag_hallucination": {
+            "case_exact": 12,
+            "cases": 12,
+            "decisions_correct": 24,
+            "decisions": 24,
+            "decision_accuracy": 1.0
+          },
+          "tw_domain_policy": {
+            "case_exact": 8,
+            "cases": 10,
+            "decisions_correct": 17,
+            "decisions": 20,
+            "decision_accuracy": 0.85
+          },
+          "long_context_needle": {
+            "case_exact": 8,
+            "cases": 8,
+            "decisions_correct": 24,
+            "decisions": 24,
+            "decision_accuracy": 1.0
+          },
+          "hard_multimodal_doc": {
+            "case_exact": 7,
+            "cases": 8,
+            "decisions_correct": 22,
+            "decisions": 24,
+            "decision_accuracy": 0.9167
+          }
+        }
+      }
+    },
+    "parity_probe": {
+      "parity-probe-text-1": [
+        [
+          0.10669246315956116,
+          -2.9817516803741455
+        ],
+        [
+          -3.2050228118896484,
+          -1.790634036064148,
+          -0.23146992921829224,
+          -1.000762701034546,
+          -2.0709846019744873
+        ]
+      ],
+      "parity-probe-text-2": [
+        [
+          -1.5551682710647583,
+          -5.3519463539123535,
+          -5.5110063552856445
+        ]
+      ]
+    }
+  },
+  "total_wall_s": 1469.53
+}

@@ -78,14 +78,37 @@ def merge_lora_tensors_into_backbone(
 def render_model_card(repo_id: str, metrics: dict[str, Any], merged_layers: int) -> str:
     prune_info = metrics["extract_and_prune"]["prune_info"]
     zs_val = metrics["extract_and_prune"]["zero_shot_general_val"]
+    zs_real = metrics["extract_and_prune"].get("zero_shot_val_real_100")
     ev = metrics["eval_gen"]
     gv_bf16 = ev["general_val_bf16"]
     gv_fp8 = ev["general_val_fp8"]
+    gr_bf16 = ev.get("general_val_real_100_bf16")
+    gr_fp8 = ev.get("general_val_real_100_fp8")
     b100 = ev["zero_shot_100_bf16"]["v4_ocr_hybrid"]
     f100 = ev["zero_shot_100_fp8_v4"]
+    fp8_mode = f100.get("fp8", {}).get("mode", "dynamic_per_row")
     gpu_name = metrics["setup"]["env_meta"]["gpu_name"]
     t_meta = metrics["distill_train_meta"]
+    drop_groups = list(metrics["drop_groups"])
+    n_groups_kept = merged_layers // 4
+    params_b = prune_info["params_after"] / 1e9
+    red_pct = round((9.41 - params_b) * 100.0 / 9.41, 2)
+    train_n = metrics["setup"].get("corpus_meta", {}).get("train_count") or metrics["setup"].get("distill_train_count", 360)
+    epochs_n = t_meta["epochs"]
 
+    real_val_section = ""
+    if zs_real and gr_bf16:
+        real_val_section = f"""
+### 2. Unseen Public Multi-Domain Benchmark (`{gr_bf16['total']}` Decisions across MultiNLI / SQuAD v2 / AG News / SciQ)
+
+| Variant | Decision Agreement vs 9B Teacher | Mean KL vs 9B | Max Prob Diff |
+| :--- | :---: | ---: | ---: |
+| **Pruned {merged_layers}L Zero-Shot** | {zs_real['agreement_rate']*100:.2f}% ({zs_real['agreed']}/{zs_real['total']}) | {zs_real['mean_kl']} | {zs_real['max_prob_abs_diff']} |
+| **Distilled {merged_layers}L BF16** | **{gr_bf16['agreement_rate']*100:.2f}% ({gr_bf16['agreed']}/{gr_bf16['total']})** | **{gr_bf16['mean_kl']}** | {gr_bf16['max_prob_abs_diff']} |
+| **Distilled {merged_layers}L + `{fp8_mode}`** | **{gr_fp8['agreement_rate']*100:.2f}% ({gr_fp8['agreed']}/{gr_fp8['total']})** | **{gr_fp8['mean_kl']}** | {gr_fp8['max_prob_abs_diff']} |
+"""
+
+    ood_num = "3" if real_val_section else "2"
     return f"""---
 license: apache-2.0
 base_model:
@@ -106,13 +129,13 @@ language:
 
 # {repo_id}
 
-A **{merged_layers}-layer (`{prune_info['params_after'] / 1e9:.2f}B` total parameters, `-18.38%` vs `9.41B`)** hybrid-aware **Minitron `3:1` depth-pruned** and **general-domain distilled** derivative of [`Cloudflare/clef-flash`](https://huggingface.co/Cloudflare/clef-flash), produced with [`clef-turbo`](https://github.com/zxzinn/clef-turbo).
+A **{merged_layers}-layer (`{params_b:.2f}B` total parameters, `-{red_pct}%` vs `9.41B`)** hybrid-aware **Minitron `3:1` depth-pruned** and **general-domain distilled** derivative of [`Cloudflare/clef-flash`](https://huggingface.co/Cloudflare/clef-flash), produced with [`clef-turbo`](https://github.com/zxzinn/clef-turbo).
 
 ## Highlights
 
-- **Exact `3:1` Hybrid Invariant**: Pruned decoder groups `[5, 6]` (original layers `20–27`, the two lowest-KL 4-layer `[3x GatedDeltaNet + 1x FullAttention]` groups) -> **`24` decoder layers** (`6x [3x GatedDeltaNet + 1x FullAttention]`), preserving full `4096`-dim [`FastJointSchemaHead`](https://github.com/zxzinn/clef-turbo) compatibility.
-- **Unlabeled General-Domain Distillation (Zero Benchmark Leakage)**: Recovered over `3` epochs (`{t_meta['total_train_tokens']:,}` tokens) across **`360` unlabeled multi-domain training records** (support routing, CI/incident triage, RAG faithfulness, moderation/security, SaaS billing, long contracts, multilingual memos, and multimodal document images across `noul`, `choice`, and `score`) using pure `9B` teacher logit KL + `4096`-dim hidden-state cosine alignment (`assert_zero_leakage` verified against held-out benchmarks).
-- **8.25 GiB FP8 Ready**: Quantizing linear layers inside `language_model` to native per-row FP8 (`torchao`) brings active serving VRAM down to **`{f100['vram_mib']:.1f} MiB`** (`-54.6%` vs stock 9B BF16 `18,180.1 MiB`).
+- **Exact `3:1` Hybrid Invariant**: Pruned decoder groups `{drop_groups}` -> **`{merged_layers}` decoder layers** (`{n_groups_kept}x [3x GatedDeltaNet + 1x FullAttention]`), preserving full `4096`-dim [`FastJointSchemaHead`](https://github.com/zxzinn/clef-turbo) compatibility.
+- **Unlabeled General-Domain Distillation (Zero Benchmark Leakage)**: Distilled over `{epochs_n}` epochs (`{t_meta['total_train_tokens']:,}` tokens) across **`{train_n:,}` unlabeled multi-domain training records** (public MultiNLI, SQuAD v2, AG News, SciQ + multilingual accounting/security/routing/long-contract/OCR-multimodal cards across `noul`, `choice`, and `score`) using pure `9B` teacher logit KL + `4096`-dim hidden-state cosine alignment (`assert_zero_leakage` verified against held-out benchmarks).
+- **Varlen FP8 + Hybrid Prefix Cache Ready**: Quantizing linear layers inside `language_model` to native per-row FP8 (`torchao`, SM89+) works at `batch>=1` via `clef-turbo` varlen packing (`cu_seqlens`), and shared system/policy prefixes reuse cached `GDN` recurrent/conv states + `FullAttention` KV via `HybridPrefixCache`.
 
 ## Verified Evaluation Metrics (Colab {gpu_name})
 
@@ -120,33 +143,33 @@ A **{merged_layers}-layer (`{prune_info['params_after'] / 1e9:.2f}B` total param
 
 | Variant | Decision Agreement vs 9B Teacher | Mean KL vs 9B | `noul` Agreement | `choice` Agreement | `score` Agreement | Max Prob Diff |
 | :--- | :---: | ---: | :---: | :---: | :---: | ---: |
-| **Pruned 24L Zero-Shot** | {zs_val['agreement_rate']*100:.2f}% ({zs_val['agreed']}/{zs_val['total']}) | {zs_val['mean_kl']} | {zs_val['by_type']['noul']['agreed']}/{zs_val['by_type']['noul']['total']} | {zs_val['by_type']['choice']['agreed']}/{zs_val['by_type']['choice']['total']} | {zs_val['by_type']['score']['agreed']}/{zs_val['by_type']['score']['total']} | {zs_val['max_prob_abs_diff']} |
-| **Distilled 24L BF16** | **{gv_bf16['agreement_rate']*100:.2f}% ({gv_bf16['agreed']}/{gv_bf16['total']})** | **{gv_bf16['mean_kl']}** | {gv_bf16['by_type']['noul']['agreed']}/{gv_bf16['by_type']['noul']['total']} | {gv_bf16['by_type']['choice']['agreed']}/{gv_bf16['by_type']['choice']['total']} | {gv_bf16['by_type']['score']['agreed']}/{gv_bf16['by_type']['score']['total']} | {gv_bf16['max_prob_abs_diff']} |
-| **Distilled 24L + Native FP8 (`b=1`)** | **{gv_fp8['agreement_rate']*100:.2f}% ({gv_fp8['agreed']}/{gv_fp8['total']})** | **{gv_fp8['mean_kl']}** | {gv_fp8['by_type']['noul']['agreed']}/{gv_fp8['by_type']['noul']['total']} | {gv_fp8['by_type']['choice']['agreed']}/{gv_fp8['by_type']['choice']['total']} | {gv_fp8['by_type']['score']['agreed']}/{gv_fp8['by_type']['score']['total']} | {gv_fp8['max_prob_abs_diff']} |
-
-### 2. Strictly Out-of-Domain `all_100` & `original_68` Benchmark (`v4_ocr_hybrid`, Zero Hard Labels Seen)
+| **Pruned {merged_layers}L Zero-Shot** | {zs_val['agreement_rate']*100:.2f}% ({zs_val['agreed']}/{zs_val['total']}) | {zs_val['mean_kl']} | {zs_val['by_type']['noul']['agreed']}/{zs_val['by_type']['noul']['total']} | {zs_val['by_type']['choice']['agreed']}/{zs_val['by_type']['choice']['total']} | {zs_val['by_type']['score']['agreed']}/{zs_val['by_type']['score']['total']} | {zs_val['max_prob_abs_diff']} |
+| **Distilled {merged_layers}L BF16** | **{gv_bf16['agreement_rate']*100:.2f}% ({gv_bf16['agreed']}/{gv_bf16['total']})** | **{gv_bf16['mean_kl']}** | {gv_bf16['by_type']['noul']['agreed']}/{gv_bf16['by_type']['noul']['total']} | {gv_bf16['by_type']['choice']['agreed']}/{gv_bf16['by_type']['choice']['total']} | {gv_bf16['by_type']['score']['agreed']}/{gv_bf16['by_type']['score']['total']} | {gv_bf16['max_prob_abs_diff']} |
+| **Distilled {merged_layers}L + `{fp8_mode}` (`b=1`)** | **{gv_fp8['agreement_rate']*100:.2f}% ({gv_fp8['agreed']}/{gv_fp8['total']})** | **{gv_fp8['mean_kl']}** | {gv_fp8['by_type']['noul']['agreed']}/{gv_fp8['by_type']['noul']['total']} | {gv_fp8['by_type']['choice']['agreed']}/{gv_fp8['by_type']['choice']['total']} | {gv_fp8['by_type']['score']['agreed']}/{gv_fp8['by_type']['score']['total']} | {gv_fp8['max_prob_abs_diff']} |
+{real_val_section}
+### {ood_num}. Strictly Out-of-Domain `all_100` & `original_68` Benchmark (`v4_ocr_hybrid`, Zero Hard Labels Seen)
 
 | Variant | VRAM (MiB) | `all_100` Exact (`decisions`) | `original_68` Exact (`decisions`) | ECE (`10bin`) |
 | :--- | ---: | :---: | :---: | ---: |
-| **Distilled 24L BF16** | {ev['bf16_vram_mib']} | {b100['all_100']['exact']} (`{b100['all_100']['decisions']}`) | {b100['original_68']['exact']} (`{b100['original_68']['decisions']}`) | {b100['all_100']['ece_10bin']} |
-| **Distilled 24L + FP8 (`b=1`)** | **{f100['vram_mib']}** | {f100['all_100']['exact']} (`{f100['all_100']['decisions']}`) | {f100['original_68']['exact']} (`{f100['original_68']['decisions']}`) | {f100['all_100']['ece_10bin']} |
+| **Distilled {merged_layers}L BF16** | {ev['bf16_vram_mib']} | {b100['all_100']['exact']} (`{b100['all_100']['decisions']}`) | {b100['original_68']['exact']} (`{b100['original_68']['decisions']}`) | {b100['all_100']['ece_10bin']} |
+| **Distilled {merged_layers}L + `{fp8_mode}` (`b=1`)** | **{f100['vram_mib']}** | {f100['all_100']['exact']} (`{f100['all_100']['decisions']}`) | {f100['original_68']['exact']} (`{f100['original_68']['decisions']}`) | {f100['all_100']['ece_10bin']} |
 
 ## Usage
 
-### Drop-in via `clef-turbo` (Recommended: `FastJointSchemaHead` + `drop_lm_head` + Optional FP8)
+### Drop-in via `clef-turbo` (Varlen FP8 + `HybridPrefixCache` + `FastJointSchemaHead`)
 
 ```bash
 pip install "clef-turbo[all] @ git+https://github.com/zxzinn/clef-turbo.git"
 ```
 
 ```python
-from clef_turbo import load_optimized_clef, systemone_batch
+from clef_turbo import HybridPrefixCache, load_optimized_clef, systemone_batch
 
 model, processor, meta = load_optimized_clef(
     "{repo_id}",
     fast_head=True,
-    drop_lm_head_weights=True,  # frees unused 248k-vocab lm_head
-    fp8=True,                   # ~8.25 GiB VRAM on SM89+ GPUs (use batch=1 with FP8)
+    drop_lm_head_weights=True,  # frees unused 248k-vocab lm_head via LexicalOptionCache
+    fp8=True,                   # SM89+ per-row FP8; systemone_batch auto-packs varlen batches!
     device="cuda",
 )
 
@@ -161,12 +184,13 @@ resp = systemone_batch(
             "questions": {{"valid": {{"type": "noul", "instructions": "Does subtotal + tax match total?"}}}},
         }}
     ],
+    pack_varlen=True,  # unpadded cu_seqlens packing eliminates FP8 multi-request NaN/flips
 )[0]
 ```
 
 ### Stock `joint_schema_model.py` Loader (Zero Extra Dependencies)
 
-Because the `24`-layer Qwen3.5 `config.json` and `joint_schema_model.py` follow the standard Clef contract, `load_clef_model("{repo_id}")` works out of the box.
+Because the `{merged_layers}`-layer Qwen3.5 `config.json` and `joint_schema_model.py` follow the standard Clef contract, `load_clef_model("{repo_id}")` works out of the box.
 
 ## Attribution & License
 

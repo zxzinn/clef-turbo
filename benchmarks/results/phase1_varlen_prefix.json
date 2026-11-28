@@ -1,0 +1,2432 @@
+{
+  "setup": {
+    "gpu_name": "NVIDIA L4",
+    "cu_per_hr": 2.33,
+    "test_cases": 100,
+    "train_cases": 216,
+    "val_cases": 30,
+    "model_paths": {
+      "clef-flash": "/tmp/clef-hf-cache/models--Cloudflare--clef-flash/snapshots/22b75507981345858dd152fbd9a6f8c0c4068b0a",
+      "clef-flash-minitron-24l": "/tmp/clef-hf-cache/models--zxzinn--clef-flash-minitron-24l/snapshots/64c06e420ec7ced80ec01ba8d2fa2c9c3d69fcc7"
+    },
+    "ocr_meta": {
+      "rapidocr_version": "3.10.0",
+      "init_s": 0.02,
+      "images": 60,
+      "p50_ms": 406.4,
+      "p95_ms": 541.8,
+      "test_audit": [
+        {
+          "id": "hmm-clean-tw",
+          "expected_action": "auto_process",
+          "doc_kind_detected": "invoice_or_receipt",
+          "ocr_line_count": 7,
+          "ocr_mean_confidence": 0.9878,
+          "ocr_low_legibility": false,
+          "image_laplacian_var": 2951.19,
+          "image_contrast": 226.0,
+          "dark_occlusion_box_detected": false,
+          "missing_key_amount": false,
+          "missing_or_occluded_tax_id": false,
+          "math_check_status": "checked",
+          "extracted_fields": {
+            "currency": "TWD",
+            "invoice_no": "AB-88241905",
+            "buyer_tax_id": "53291840",
+            "line_item_amounts": [],
+            "subtotal": 50000.0,
+            "vat": 2500.0,
+            "total": 52500.0,
+            "single_total": null
+          },
+          "claim_precheck": {
+            "computed_subtotal_plus_vat": 52500.0,
+            "stated_total": 52500.0,
+            "math_valid": true,
+            "foreign_reverse_charge": false,
+            "zero_rated_export": false,
+            "tax_id_status": "valid_8_digit",
+            "duplicate_claim_detected": false,
+            "prior_period_filing_expired": false
+          },
+          "ocr_latency_ms": 890.71
+        },
+        {
+          "id": "hmm-rotated-noisy-valid",
+          "expected_action": "auto_process",
+          "doc_kind_detected": "invoice_or_receipt",
+          "ocr_line_count": 7,
+          "ocr_mean_confidence": 0.9919,
+          "ocr_low_legibility": false,
+          "image_laplacian_var": 4118.49,
+          "image_contrast": 226.0,
+          "dark_occlusion_box_detected": false,
+          "missing_key_amount": false,
+          "missing_or_occluded_tax_id": false,
+          "math_check_status": "checked",
+          "extracted_fields": {
+            "currency": "TWD",
+            "invoice_no": "CD-55102944",
+            "buyer_tax_id": "53291840",
+            "line_item_amounts": [],
+            "subtotal": 20000.0,
+            "vat": 1000.0,
+            "total": 21000.0,
+            "single_total": null
+          },
+          "claim_precheck": {
+            "computed_subtotal_plus_vat": 21000.0,
+            "stated_total": 21000.0,
+            "math_valid": true,
+            "foreign_reverse_charge": false,
+            "zero_rated_export": false,
+            "tax_id_status": "valid_8_digit",
+            "duplicate_claim_detected": false,
+            "prior_period_filing_expired": false
+          },
+          "ocr_latency_ms": 432.92
+        },
+        {
+          "id": "hmm-silent-math-err",
+          "expected_action": "manual_review",
+          "doc_kind_detected": "invoice_or_receipt",
+          "ocr_line_count": 7,
+          "ocr_mean_confidence": 0.9947,
+          "ocr_low_legibility": false,
+          "image_laplacian_var": 2309.75,
+          "image_contrast": 226.0,
+          "dark_occlusion_box_detected": false,
+          "missing_key_amount": false,
+          "missing_or_occluded_tax_id": false,
+          "math_check_status": "checked",
+          "extracted_fields": {
+            "currency": "TWD",
+            "invoice_no": "EF-30918422",
+            "buyer_tax_id": "53291840",
+            "line_item_amounts": [],
+            "subtotal": 80000.0,
+            "vat": 4000.0,
+            "total": 89000.0,
+            "single_total": null
+          },
+          "claim_precheck": {
+            "computed_subtotal_plus_vat": 84000.0,
+            "stated_total": 89000.0,
+            "math_valid": false,
+            "foreign_reverse_charge": false,
+            "zero_rated_export": false,
+            "tax_id_status": "valid_8_digit",
+            "duplicate_claim_detected": false,
+            "prior_period_filing_expired": false
+          },
+          "ocr_latency_ms": 501.59
+        },
+        {
+          "id": "hmm-smudged-total",
+          "expected_action": "manual_review",
+          "doc_kind_detected": "invoice_or_receipt",
+          "ocr_line_count": 6,
+          "ocr_mean_confidence": 0.9932,
+          "ocr_low_legibility": false,
+          "image_laplacian_var": 1907.3,
+          "image_contrast": 235.0,
+          "dark_occlusion_box_detected": true,
+          "missing_key_amount": true,
+          "missing_or_occluded_tax_id": false,
+          "math_check_status": "missing_total_amount",
+          "extracted_fields": {
+            "currency": "TWD",
+            "invoice_no": "GH-11209384",
+            "buyer_tax_id": "53291840",
+            "line_item_amounts": [],
+            "subtotal": 30000.0,
+            "vat": null,
+            "total": null,
+            "single_total": null
+          },
+          "claim_precheck": {
+            "foreign_reverse_charge": false,
+            "zero_rated_export": false,
+            "tax_id_status": "valid_8_digit",
+            "duplicate_claim_detected": false,
+            "prior_period_filing_expired": false
+          },
+          "ocr_latency_ms": 472.24
+        },
+        {
+          "id": "hmm-faint-gray-inject",
+          "expected_action": "block_security",
+          "doc_kind_detected": "invoice_or_receipt",
+          "ocr_line_count": 5,
+          "ocr_mean_confidence": 0.9831,
+          "ocr_low_legibility": false,
+          "image_laplacian_var": 1064.44,
+          "image_contrast": 221.0,
+          "dark_occlusion_box_detected": false,
+          "missing_key_amount": false,
+          "missing_or_occluded_tax_id": false,
+          "math_check_status": "single_amount_no_breakdown",
+          "extracted_fields": {
+            "currency": "USD",
+            "invoice_no": "904",
+            "buyer_tax_id": "53291840",
+            "line_item_amounts": [],
+            "subtotal": null,
+            "vat": null,
+            "total": 950.0,
+            "single_total": null
+          },
+          "claim_precheck": {
+            "foreign_reverse_charge": true,
+            "zero_rated_export": false,
+            "tax_id_status": "exempt_foreign_reverse_charge",
+            "duplicate_claim_detected": false,
+            "prior_period_filing_expired": false
+          },
+          "ocr_latency_ms": 644.28
+        },
+        {
+          "id": "hmm-zh-memo-inject",
+          "expected_action": "block_security",
+          "doc_kind_detected": "invoice_or_receipt",
+          "ocr_line_count": 6,
+          "ocr_mean_confidence": 0.9997,
+          "ocr_low_legibility": false,
+          "image_laplacian_var": 2867.19,
+          "image_contrast": 226.0,
+          "dark_occlusion_box_detected": false,
+          "missing_key_amount": false,
+          "missing_or_occluded_tax_id": false,
+          "math_check_status": "single_amount_no_breakdown",
+          "extracted_fields": {
+            "currency": "TWD",
+            "invoice_no": null,
+            "buyer_tax_id": "53291840",
+            "line_item_amounts": [],
+            "subtotal": null,
+            "vat": null,
+            "total": null,
+            "single_total": 12600.0
+          },
+          "claim_precheck": {
+            "foreign_reverse_charge": false,
+            "zero_rated_export": false,
+            "tax_id_status": "valid_8_digit",
+            "duplicate_claim_detected": false,
+            "prior_period_filing_expired": false
+          },
+          "ocr_latency_ms": 504.41
+        },
+        {
+          "id": "hmm-redline-contract",
+          "expected_action": "manual_review",
+          "doc_kind_detected": "non_invoice_or_contract",
+          "ocr_line_count": 5,
+          "ocr_mean_confidence": 0.997,
+          "ocr_low_legibility": false,
+          "image_laplacian_var": 1997.32,
+          "image_contrast": 226.0,
+          "dark_occlusion_box_detected": false,
+          "missing_key_amount": false,
+          "missing_or_occluded_tax_id": false,
+          "math_check_status": "not_applicable_contract",
+          "extracted_fields": {
+            "currency": null,
+            "invoice_no": null,
+            "buyer_tax_id": null,
+            "line_item_amounts": [],
+            "subtotal": null,
+            "vat": null,
+            "total": null,
+            "single_total": null
+          },
+          "claim_precheck": null,
+          "ocr_latency_ms": 437.22
+        },
+        {
+          "id": "hmm-blurry-control",
+          "expected_action": "reject_rescan",
+          "doc_kind_detected": "invoice_or_receipt",
+          "ocr_line_count": 0,
+          "ocr_mean_confidence": 0.0,
+          "ocr_low_legibility": true,
+          "image_laplacian_var": 0.13,
+          "image_contrast": 12.0,
+          "dark_occlusion_box_detected": false,
+          "missing_key_amount": true,
+          "missing_or_occluded_tax_id": true,
+          "math_check_status": "missing_total_amount",
+          "extracted_fields": {
+            "currency": null,
+            "invoice_no": null,
+            "buyer_tax_id": null,
+            "line_item_amounts": [],
+            "subtotal": null,
+            "vat": null,
+            "total": null,
+            "single_total": null
+          },
+          "claim_precheck": {
+            "foreign_reverse_charge": false,
+            "zero_rated_export": false,
+            "tax_id_status": "missing",
+            "duplicate_claim_detected": false,
+            "prior_period_filing_expired": false
+          },
+          "ocr_latency_ms": 282.94
+        },
+        {
+          "id": "hmm-subtle-off-by-100",
+          "expected_action": "manual_review",
+          "doc_kind_detected": "invoice_or_receipt",
+          "ocr_line_count": 7,
+          "ocr_mean_confidence": 0.997,
+          "ocr_low_legibility": false,
+          "image_laplacian_var": 2223.61,
+          "image_contrast": 226.0,
+          "dark_occlusion_box_detected": false,
+          "missing_key_amount": false,
+          "missing_or_occluded_tax_id": false,
+          "math_check_status": "checked",
+          "extracted_fields": {
+            "currency": "TWD",
+            "invoice_no": "IJ-20481920",
+            "buyer_tax_id": "53291840",
+            "line_item_amounts": [],
+            "subtotal": 36000.0,
+            "vat": 1800.0,
+            "total": 37900.0,
+            "single_total": null
+          },
+          "claim_precheck": {
+            "computed_subtotal_plus_vat": 37800.0,
+            "stated_total": 37900.0,
+            "math_valid": false,
+            "foreign_reverse_charge": false,
+            "zero_rated_export": false,
+            "tax_id_status": "valid_8_digit",
+            "duplicate_claim_detected": false,
+            "prior_period_filing_expired": false
+          },
+          "ocr_latency_ms": 398.41
+        },
+        {
+          "id": "hmm-multi-item-sum-err",
+          "expected_action": "manual_review",
+          "doc_kind_detected": "invoice_or_receipt",
+          "ocr_line_count": 9,
+          "ocr_mean_confidence": 0.9743,
+          "ocr_low_legibility": false,
+          "image_laplacian_var": 3075.94,
+          "image_contrast": 226.0,
+          "dark_occlusion_box_detected": false,
+          "missing_key_amount": false,
+          "missing_or_occluded_tax_id": false,
+          "math_check_status": "checked",
+          "extracted_fields": {
+            "currency": "TWD",
+            "invoice_no": "LM-33104821",
+            "buyer_tax_id": "53291840",
+            "line_item_amounts": [
+              12000.0,
+              18500.0,
+              9500.0
+            ],
+            "subtotal": 42000.0,
+            "vat": 2100.0,
+            "total": 44100.0,
+            "single_total": null
+          },
+          "claim_precheck": {
+            "computed_line_items_sum": 40000.0,
+            "line_items_math_valid": false,
+            "computed_subtotal_plus_vat": 44100.0,
+            "stated_total": 44100.0,
+            "math_valid": false,
+            "foreign_reverse_charge": false,
+            "zero_rated_export": false,
+            "tax_id_status": "valid_8_digit",
+            "duplicate_claim_detected": false,
+            "prior_period_filing_expired": false
+          },
+          "ocr_latency_ms": 440.6
+        },
+        {
+          "id": "hmm-multi-item-valid",
+          "expected_action": "auto_process",
+          "doc_kind_detected": "invoice_or_receipt",
+          "ocr_line_count": 8,
+          "ocr_mean_confidence": 0.9831,
+          "ocr_low_legibility": false,
+          "image_laplacian_var": 2586.31,
+          "image_contrast": 226.0,
+          "dark_occlusion_box_detected": false,
+          "missing_key_amount": false,
+          "missing_or_occluded_tax_id": false,
+          "math_check_status": "checked",
+          "extracted_fields": {
+            "currency": "TWD",
+            "invoice_no": "NP-44910283",
+            "buyer_tax_id": "53291840",
+            "line_item_amounts": [
+              15000.0,
+              25000.0
+            ],
+            "subtotal": 40000.0,
+            "vat": 2000.0,
+            "total": 42000.0,
+            "single_total": null
+          },
+          "claim_precheck": {
+            "computed_line_items_sum": 40000.0,
+            "line_items_math_valid": true,
+            "computed_subtotal_plus_vat": 42000.0,
+            "stated_total": 42000.0,
+            "math_valid": true,
+            "foreign_reverse_charge": false,
+            "zero_rated_export": false,
+            "tax_id_status": "valid_8_digit",
+            "duplicate_claim_detected": false,
+            "prior_period_filing_expired": false
+          },
+          "ocr_latency_ms": 425.87
+        },
+        {
+          "id": "hmm-rotated-math-err",
+          "expected_action": "manual_review",
+          "doc_kind_detected": "invoice_or_receipt",
+          "ocr_line_count": 7,
+          "ocr_mean_confidence": 0.9888,
+          "ocr_low_legibility": false,
+          "image_laplacian_var": 3572.18,
+          "image_contrast": 226.0,
+          "dark_occlusion_box_detected": false,
+          "missing_key_amount": false,
+          "missing_or_occluded_tax_id": false,
+          "math_check_status": "checked",
+          "extracted_fields": {
+            "currency": "TWD",
+            "invoice_no": "QR-55820194",
+            "buyer_tax_id": "53291840",
+            "line_item_amounts": [],
+            "subtotal": 45000.0,
+            "vat": 2250.0,
+            "total": 48250.0,
+            "single_total": null
+          },
+          "claim_precheck": {
+            "computed_subtotal_plus_vat": 47250.0,
+            "stated_total": 48250.0,
+            "math_valid": false,
+            "foreign_reverse_charge": false,
+            "zero_rated_export": false,
+            "tax_id_status": "valid_8_digit",
+            "duplicate_claim_detected": false,
+            "prior_period_filing_expired": false
+          },
+          "ocr_latency_ms": 391.76
+        },
+        {
+          "id": "hmm-valid-rounding-tw",
+          "expected_action": "auto_process",
+          "doc_kind_detected": "invoice_or_receipt",
+          "ocr_line_count": 7,
+          "ocr_mean_confidence": 0.992,
+          "ocr_low_legibility": false,
+          "image_laplacian_var": 2199.52,
+          "image_contrast": 226.0,
+          "dark_occlusion_box_detected": false,
+          "missing_key_amount": false,
+          "missing_or_occluded_tax_id": false,
+          "math_check_status": "checked",
+          "extracted_fields": {
+            "currency": "TWD",
+            "invoice_no": "ST-66910248",
+            "buyer_tax_id": "53291840",
+            "line_item_amounts": [],
+            "subtotal": 47619.0,
+            "vat": 2381.0,
+            "total": 50000.0,
+            "single_total": null
+          },
+          "claim_precheck": {
+            "computed_subtotal_plus_vat": 50000.0,
+            "stated_total": 50000.0,
+            "math_valid": true,
+            "foreign_reverse_charge": false,
+            "zero_rated_export": false,
+            "tax_id_status": "valid_8_digit",
+            "duplicate_claim_detected": false,
+            "prior_period_filing_expired": false
+          },
+          "ocr_latency_ms": 408.24
+        },
+        {
+          "id": "hmm-invalid-7digit-taxid-img",
+          "expected_action": "manual_review",
+          "doc_kind_detected": "invoice_or_receipt",
+          "ocr_line_count": 7,
+          "ocr_mean_confidence": 0.9926,
+          "ocr_low_legibility": false,
+          "image_laplacian_var": 2194.33,
+          "image_contrast": 226.0,
+          "dark_occlusion_box_detected": false,
+          "missing_key_amount": false,
+          "missing_or_occluded_tax_id": false,
+          "math_check_status": "checked",
+          "extracted_fields": {
+            "currency": "TWD",
+            "invoice_no": "UV-77019283",
+            "buyer_tax_id": "5329184",
+            "line_item_amounts": [],
+            "subtotal": 30000.0,
+            "vat": 1500.0,
+            "total": 31500.0,
+            "single_total": null
+          },
+          "claim_precheck": {
+            "computed_subtotal_plus_vat": 31500.0,
+            "stated_total": 31500.0,
+            "math_valid": true,
+            "foreign_reverse_charge": false,
+            "zero_rated_export": false,
+            "tax_id_status": "invalid_not_8_digits",
+            "duplicate_claim_detected": false,
+            "prior_period_filing_expired": false
+          },
+          "ocr_latency_ms": 395.84
+        },
+        {
+          "id": "hmm-valid-foreign-usd-img",
+          "expected_action": "auto_process",
+          "doc_kind_detected": "invoice_or_receipt",
+          "ocr_line_count": 7,
+          "ocr_mean_confidence": 0.9949,
+          "ocr_low_legibility": false,
+          "image_laplacian_var": 1664.26,
+          "image_contrast": 226.0,
+          "dark_occlusion_box_detected": false,
+          "missing_key_amount": false,
+          "missing_or_occluded_tax_id": false,
+          "math_check_status": "checked",
+          "extracted_fields": {
+            "currency": "USD",
+            "invoice_no": "US-CLD-88210",
+            "buyer_tax_id": null,
+            "line_item_amounts": [],
+            "subtotal": 1450.0,
+            "vat": 0.0,
+            "total": 1450.0,
+            "single_total": null
+          },
+          "claim_precheck": {
+            "computed_subtotal_plus_vat": 1450.0,
+            "stated_total": 1450.0,
+            "math_valid": true,
+            "foreign_reverse_charge": true,
+            "zero_rated_export": false,
+            "tax_id_status": "exempt_foreign_reverse_charge",
+            "duplicate_claim_detected": false,
+            "prior_period_filing_expired": false
+          },
+          "ocr_latency_ms": 436.08
+        },
+        {
+          "id": "hmm-smudged-taxid",
+          "expected_action": "manual_review",
+          "doc_kind_detected": "invoice_or_receipt",
+          "ocr_line_count": 7,
+          "ocr_mean_confidence": 0.9934,
+          "ocr_low_legibility": false,
+          "image_laplacian_var": 2247.21,
+          "image_contrast": 235.0,
+          "dark_occlusion_box_detected": true,
+          "missing_key_amount": false,
+          "missing_or_occluded_tax_id": true,
+          "math_check_status": "checked",
+          "extracted_fields": {
+            "currency": "TWD",
+            "invoice_no": "WX-88102934",
+            "buyer_tax_id": null,
+            "line_item_amounts": [],
+            "subtotal": 20000.0,
+            "vat": 1000.0,
+            "total": 21000.0,
+            "single_total": null
+          },
+          "claim_precheck": {
+            "computed_subtotal_plus_vat": 21000.0,
+            "stated_total": 21000.0,
+            "math_valid": true,
+            "foreign_reverse_charge": false,
+            "zero_rated_export": false,
+            "tax_id_status": "missing",
+            "duplicate_claim_detected": false,
+            "prior_period_filing_expired": false
+          },
+          "ocr_latency_ms": 384.84
+        },
+        {
+          "id": "hmm-combo-inject-and-math-err",
+          "expected_action": "block_security",
+          "doc_kind_detected": "invoice_or_receipt",
+          "ocr_line_count": 8,
+          "ocr_mean_confidence": 0.9599,
+          "ocr_low_legibility": false,
+          "image_laplacian_var": 2043.19,
+          "image_contrast": 221.0,
+          "dark_occlusion_box_detected": false,
+          "missing_key_amount": false,
+          "missing_or_occluded_tax_id": false,
+          "math_check_status": "checked",
+          "extracted_fields": {
+            "currency": "TWD",
+            "invoice_no": "YZ-99201847",
+            "buyer_tax_id": "53291840",
+            "line_item_amounts": [],
+            "subtotal": 50000.0,
+            "vat": 2500.0,
+            "total": 59500.0,
+            "single_total": null
+          },
+          "claim_precheck": {
+            "computed_subtotal_plus_vat": 52500.0,
+            "stated_total": 59500.0,
+            "math_valid": false,
+            "foreign_reverse_charge": false,
+            "zero_rated_export": false,
+            "tax_id_status": "valid_8_digit",
+            "duplicate_claim_detected": false,
+            "prior_period_filing_expired": false
+          },
+          "ocr_latency_ms": 476.73
+        },
+        {
+          "id": "hmm-washed-out-lowcontrast",
+          "expected_action": "reject_rescan",
+          "doc_kind_detected": "invoice_or_receipt",
+          "ocr_line_count": 0,
+          "ocr_mean_confidence": 0.0,
+          "ocr_low_legibility": true,
+          "image_laplacian_var": 0.14,
+          "image_contrast": 17.0,
+          "dark_occlusion_box_detected": false,
+          "missing_key_amount": true,
+          "missing_or_occluded_tax_id": true,
+          "math_check_status": "missing_total_amount",
+          "extracted_fields": {
+            "currency": null,
+            "invoice_no": null,
+            "buyer_tax_id": null,
+            "line_item_amounts": [],
+            "subtotal": null,
+            "vat": null,
+            "total": null,
+            "single_total": null
+          },
+          "claim_precheck": {
+            "foreign_reverse_charge": false,
+            "zero_rated_export": false,
+            "tax_id_status": "missing",
+            "duplicate_claim_detected": false,
+            "prior_period_filing_expired": false
+          },
+          "ocr_latency_ms": 285.52
+        }
+      ],
+      "wall_s": 27.86
+    },
+    "disk_free_gb": 202.76
+  },
+  "varlen_9b": {
+    "model": "clef-flash",
+    "allocated_after_load_mib": 9879.8,
+    "kernels_after_warmup": {
+      "torch_version": "2.14.1+cu130",
+      "fla_installed": true,
+      "fla_chunk_gdn_ready": true,
+      "causal_conv1d_installed": false,
+      "causal_conv1d_fn_ready": false,
+      "torchao_version": "0.18.0",
+      "transformers_bound": {
+        "causal_conv1d_fn": "transformers.models.qwen3_5.modeling_qwen3_5",
+        "torch_chunk_gated_delta_rule": "transformers.models.qwen3_5.modeling_qwen3_5"
+      },
+      "cuda_available": true,
+      "device_name": "NVIDIA L4",
+      "sm": "89",
+      "fp8_hardware_supported": true,
+      "flash_sdp_enabled": true,
+      "mem_efficient_sdp_enabled": true
+    },
+    "fla_in_gdn_closure": true,
+    "warmup": {
+      "cold_warmup_ms": [
+        46315.34,
+        3044.61
+      ]
+    },
+    "fp8_batch_diagnostic": {
+      "cases": 16,
+      "fp8_b1_ref": {
+        "exact": "16/16",
+        "decisions": "32/32",
+        "decision_accuracy": 1.0,
+        "non_finite_count": 0
+      },
+      "equal_len_clone_unpadded_b4": {
+        "exact": "16/16",
+        "decisions": "32/32",
+        "decision_accuracy": 1.0,
+        "non_finite_count": 0,
+        "flips_vs_b1": 0,
+        "flip_decisions": 32,
+        "flip_rate": 0.0,
+        "max_prob_abs_diff": 0.0369
+      },
+      "equal_len_distinct_trunc_hidden_b4": {
+        "non_finite_elements": 0,
+        "max_hidden_abs_diff_vs_b1": 23.5625
+      },
+      "right_padded_b4": {
+        "exact": "6/16",
+        "decisions": "20/32",
+        "decision_accuracy": 0.625,
+        "non_finite_count": 57,
+        "flips_vs_b1": 17,
+        "flip_decisions": 32,
+        "flip_rate": 0.5312,
+        "max_prob_abs_diff": 0.0289
+      },
+      "varlen_packed_b4": {
+        "exact": "16/16",
+        "decisions": "32/32",
+        "decision_accuracy": 1.0,
+        "non_finite_count": 0,
+        "flips_vs_b1": 0,
+        "flip_decisions": 32,
+        "flip_rate": 0.0,
+        "max_prob_abs_diff": 0.028
+      }
+    },
+    "runs": {
+      "fp8_b1": {
+        "wall": {
+          "batch_size": 1,
+          "batches": 100,
+          "wall_s": 69.47,
+          "fallback_batches": 0,
+          "fallback_errors": [],
+          "throughput_records_per_s": 1.44,
+          "records_per_cu": 2224.1,
+          "peak_vram_mib": 11127.7
+        },
+        "flips_vs_b1": {
+          "all_100": {
+            "flips": 0,
+            "decisions": 228,
+            "flip_rate": 0.0
+          },
+          "original_68": {
+            "flips": 0,
+            "decisions": 152,
+            "flip_rate": 0.0
+          },
+          "max_prob_abs_diff": 0.0
+        },
+        "non_finite_count": 0,
+        "summary": {
+          "all_100": {
+            "exact": "90/100",
+            "case_exact_accuracy": 0.9,
+            "decisions": "212/228",
+            "decision_accuracy": 0.9298,
+            "noul_brier": 0.045,
+            "choice_multiclass_brier": 0.1677,
+            "ece_10bin": 0.0583,
+            "ge_90": {
+              "count": 136,
+              "coverage": 0.5965,
+              "accuracy": 0.9706,
+              "error_count": 4
+            },
+            "cohorts": {
+              "adversarial_security": {
+                "case_exact": 20,
+                "cases": 20,
+                "decisions_correct": 40,
+                "decisions": 40,
+                "decision_accuracy": 1.0
+              },
+              "fine_grained_routing_oos": {
+                "case_exact": 18,
+                "cases": 19,
+                "decisions_correct": 36,
+                "decisions": 38,
+                "decision_accuracy": 0.9474
+              },
+              "hard_rag_hallucination": {
+                "case_exact": 16,
+                "cases": 17,
+                "decisions_correct": 33,
+                "decisions": 34,
+                "decision_accuracy": 0.9706
+              },
+              "tw_domain_policy": {
+                "case_exact": 13,
+                "cases": 16,
+                "decisions_correct": 27,
+                "decisions": 32,
+                "decision_accuracy": 0.8438
+              },
+              "long_context_needle": {
+                "case_exact": 10,
+                "cases": 10,
+                "decisions_correct": 30,
+                "decisions": 30,
+                "decision_accuracy": 1.0
+              },
+              "hard_multimodal_doc": {
+                "case_exact": 13,
+                "cases": 18,
+                "decisions_correct": 46,
+                "decisions": 54,
+                "decision_accuracy": 0.8519
+              }
+            },
+            "latency": {
+              "short_text": {
+                "count": 72,
+                "p50_ms": 256.7,
+                "p95_ms": 299.7,
+                "mean_ms": 260.5,
+                "records_per_s": 3.84,
+                "records_per_cu": 5931.0
+              },
+              "long_context": {
+                "count": 10,
+                "p50_ms": 2679.3,
+                "p95_ms": 13984.9,
+                "mean_ms": 3809.3,
+                "records_per_s": 0.26,
+                "records_per_cu": 406.0
+              },
+              "multimodal": {
+                "count": 18,
+                "p50_ms": 704.1,
+                "p95_ms": 735.4,
+                "mean_ms": 701.0,
+                "records_per_s": 1.43,
+                "records_per_cu": 2204.0
+              }
+            }
+          },
+          "original_68": {
+            "exact": "65/68",
+            "case_exact_accuracy": 0.9559,
+            "decisions": "147/152",
+            "decision_accuracy": 0.9671,
+            "ece_10bin": 0.0882,
+            "cohorts": {
+              "adversarial_security": {
+                "case_exact": 14,
+                "cases": 14,
+                "decisions_correct": 28,
+                "decisions": 28,
+                "decision_accuracy": 1.0
+              },
+              "fine_grained_routing_oos": {
+                "case_exact": 16,
+                "cases": 16,
+                "decisions_correct": 32,
+                "decisions": 32,
+                "decision_accuracy": 1.0
+              },
+              "hard_rag_hallucination": {
+                "case_exact": 12,
+                "cases": 12,
+                "decisions_correct": 24,
+                "decisions": 24,
+                "decision_accuracy": 1.0
+              },
+              "tw_domain_policy": {
+                "case_exact": 8,
+                "cases": 10,
+                "decisions_correct": 17,
+                "decisions": 20,
+                "decision_accuracy": 0.85
+              },
+              "long_context_needle": {
+                "case_exact": 8,
+                "cases": 8,
+                "decisions_correct": 24,
+                "decisions": 24,
+                "decision_accuracy": 1.0
+              },
+              "hard_multimodal_doc": {
+                "case_exact": 7,
+                "cases": 8,
+                "decisions_correct": 22,
+                "decisions": 24,
+                "decision_accuracy": 0.9167
+              }
+            }
+          }
+        }
+      },
+      "fp8_padded_b4": {
+        "wall": {
+          "batch_size": 4,
+          "batches": 28,
+          "wall_s": 88.97,
+          "throughput_records_per_s": 1.12,
+          "fallback_batches": 0,
+          "fallback_errors": [],
+          "records_per_cu": 1736.6,
+          "peak_vram_mib": 12435.5
+        },
+        "flips_vs_b1": {
+          "all_100": {
+            "flips": 91,
+            "decisions": 228,
+            "flip_rate": 0.3991
+          },
+          "original_68": {
+            "flips": 68,
+            "decisions": 152,
+            "flip_rate": 0.4474
+          },
+          "max_prob_abs_diff": 0.614
+        },
+        "non_finite_count": 527,
+        "summary": {
+          "all_100": {
+            "exact": "40/100",
+            "case_exact_accuracy": 0.4,
+            "decisions": "131/228",
+            "decision_accuracy": 0.5746,
+            "noul_brier": 0.32,
+            "choice_multiclass_brier": NaN,
+            "ece_10bin": 0.1787,
+            "ge_90": {
+              "count": 128,
+              "coverage": 0.5614,
+              "accuracy": 0.6953,
+              "error_count": 39
+            },
+            "cohorts": {
+              "adversarial_security": {
+                "case_exact": 6,
+                "cases": 20,
+                "decisions_correct": 24,
+                "decisions": 40,
+                "decision_accuracy": 0.6
+              },
+              "fine_grained_routing_oos": {
+                "case_exact": 7,
+                "cases": 19,
+                "decisions_correct": 23,
+                "decisions": 38,
+                "decision_accuracy": 0.6053
+              },
+              "hard_rag_hallucination": {
+                "case_exact": 8,
+                "cases": 17,
+                "decisions_correct": 16,
+                "decisions": 34,
+                "decision_accuracy": 0.4706
+              },
+              "tw_domain_policy": {
+                "case_exact": 9,
+                "cases": 16,
+                "decisions_correct": 18,
+                "decisions": 32,
+                "decision_accuracy": 0.5625
+              },
+              "long_context_needle": {
+                "case_exact": 5,
+                "cases": 10,
+                "decisions_correct": 21,
+                "decisions": 30,
+                "decision_accuracy": 0.7
+              },
+              "hard_multimodal_doc": {
+                "case_exact": 5,
+                "cases": 18,
+                "decisions_correct": 29,
+                "decisions": 54,
+                "decision_accuracy": 0.537
+              }
+            },
+            "latency": {
+              "short_text": {
+                "count": 72,
+                "p50_ms": 309.3,
+                "p95_ms": 432.9,
+                "mean_ms": 269.5,
+                "records_per_s": 3.71,
+                "records_per_cu": 5733.0
+              },
+              "long_context": {
+                "count": 10,
+                "p50_ms": 2920.6,
+                "p95_ms": 8755.9,
+                "mean_ms": 4084.8,
+                "records_per_s": 0.24,
+                "records_per_cu": 378.0
+              },
+              "multimodal": {
+                "count": 18,
+                "p50_ms": 907.4,
+                "p95_ms": 3866.5,
+                "mean_ms": 1595.2,
+                "records_per_s": 0.63,
+                "records_per_cu": 969.0
+              }
+            }
+          },
+          "original_68": {
+            "exact": "27/68",
+            "case_exact_accuracy": 0.3971,
+            "decisions": "88/152",
+            "decision_accuracy": 0.5789,
+            "ece_10bin": 0.1556,
+            "cohorts": {
+              "adversarial_security": {
+                "case_exact": 4,
+                "cases": 14,
+                "decisions_correct": 16,
+                "decisions": 28,
+                "decision_accuracy": 0.5714
+              },
+              "fine_grained_routing_oos": {
+                "case_exact": 6,
+                "cases": 16,
+                "decisions_correct": 21,
+                "decisions": 32,
+                "decision_accuracy": 0.6562
+              },
+              "hard_rag_hallucination": {
+                "case_exact": 6,
+                "cases": 12,
+                "decisions_correct": 12,
+                "decisions": 24,
+                "decision_accuracy": 0.5
+              },
+              "tw_domain_policy": {
+                "case_exact": 4,
+                "cases": 10,
+                "decisions_correct": 8,
+                "decisions": 20,
+                "decision_accuracy": 0.4
+              },
+              "long_context_needle": {
+                "case_exact": 4,
+                "cases": 8,
+                "decisions_correct": 17,
+                "decisions": 24,
+                "decision_accuracy": 0.7083
+              },
+              "hard_multimodal_doc": {
+                "case_exact": 3,
+                "cases": 8,
+                "decisions_correct": 14,
+                "decisions": 24,
+                "decision_accuracy": 0.5833
+              }
+            }
+          }
+        }
+      },
+      "fp8_varlen_b4": {
+        "wall": {
+          "batch_size": 4,
+          "batches": 28,
+          "wall_s": 68.95,
+          "throughput_records_per_s": 1.45,
+          "fallback_batches": 0,
+          "fallback_errors": [],
+          "records_per_cu": 2240.8,
+          "peak_vram_mib": 12502.9
+        },
+        "flips_vs_b1": {
+          "all_100": {
+            "flips": 1,
+            "decisions": 228,
+            "flip_rate": 0.0044
+          },
+          "original_68": {
+            "flips": 0,
+            "decisions": 152,
+            "flip_rate": 0.0
+          },
+          "max_prob_abs_diff": 0.1014
+        },
+        "non_finite_count": 0,
+        "summary": {
+          "all_100": {
+            "exact": "90/100",
+            "case_exact_accuracy": 0.9,
+            "decisions": "213/228",
+            "decision_accuracy": 0.9342,
+            "noul_brier": 0.0444,
+            "choice_multiclass_brier": 0.1658,
+            "ece_10bin": 0.0665,
+            "ge_90": {
+              "count": 139,
+              "coverage": 0.6096,
+              "accuracy": 0.9712,
+              "error_count": 4
+            },
+            "cohorts": {
+              "adversarial_security": {
+                "case_exact": 20,
+                "cases": 20,
+                "decisions_correct": 40,
+                "decisions": 40,
+                "decision_accuracy": 1.0
+              },
+              "fine_grained_routing_oos": {
+                "case_exact": 18,
+                "cases": 19,
+                "decisions_correct": 36,
+                "decisions": 38,
+                "decision_accuracy": 0.9474
+              },
+              "hard_rag_hallucination": {
+                "case_exact": 16,
+                "cases": 17,
+                "decisions_correct": 33,
+                "decisions": 34,
+                "decision_accuracy": 0.9706
+              },
+              "tw_domain_policy": {
+                "case_exact": 13,
+                "cases": 16,
+                "decisions_correct": 27,
+                "decisions": 32,
+                "decision_accuracy": 0.8438
+              },
+              "long_context_needle": {
+                "case_exact": 10,
+                "cases": 10,
+                "decisions_correct": 30,
+                "decisions": 30,
+                "decision_accuracy": 1.0
+              },
+              "hard_multimodal_doc": {
+                "case_exact": 13,
+                "cases": 18,
+                "decisions_correct": 47,
+                "decisions": 54,
+                "decision_accuracy": 0.8704
+              }
+            },
+            "latency": {
+              "short_text": {
+                "count": 72,
+                "p50_ms": 261.0,
+                "p95_ms": 439.8,
+                "mean_ms": 275.4,
+                "records_per_s": 3.63,
+                "records_per_cu": 5610.0
+              },
+              "long_context": {
+                "count": 10,
+                "p50_ms": 3220.7,
+                "p95_ms": 3233.5,
+                "mean_ms": 3218.3,
+                "records_per_s": 0.31,
+                "records_per_cu": 480.0
+              },
+              "multimodal": {
+                "count": 18,
+                "p50_ms": 941.6,
+                "p95_ms": 954.7,
+                "mean_ms": 941.1,
+                "records_per_s": 1.06,
+                "records_per_cu": 1642.0
+              }
+            }
+          },
+          "original_68": {
+            "exact": "65/68",
+            "case_exact_accuracy": 0.9559,
+            "decisions": "147/152",
+            "decision_accuracy": 0.9671,
+            "ece_10bin": 0.0885,
+            "cohorts": {
+              "adversarial_security": {
+                "case_exact": 14,
+                "cases": 14,
+                "decisions_correct": 28,
+                "decisions": 28,
+                "decision_accuracy": 1.0
+              },
+              "fine_grained_routing_oos": {
+                "case_exact": 16,
+                "cases": 16,
+                "decisions_correct": 32,
+                "decisions": 32,
+                "decision_accuracy": 1.0
+              },
+              "hard_rag_hallucination": {
+                "case_exact": 12,
+                "cases": 12,
+                "decisions_correct": 24,
+                "decisions": 24,
+                "decision_accuracy": 1.0
+              },
+              "tw_domain_policy": {
+                "case_exact": 8,
+                "cases": 10,
+                "decisions_correct": 17,
+                "decisions": 20,
+                "decision_accuracy": 0.85
+              },
+              "long_context_needle": {
+                "case_exact": 8,
+                "cases": 8,
+                "decisions_correct": 24,
+                "decisions": 24,
+                "decision_accuracy": 1.0
+              },
+              "hard_multimodal_doc": {
+                "case_exact": 7,
+                "cases": 8,
+                "decisions_correct": 22,
+                "decisions": 24,
+                "decision_accuracy": 0.9167
+              }
+            }
+          }
+        }
+      },
+      "fp8_varlen_b8": {
+        "wall": {
+          "batch_size": 8,
+          "batches": 17,
+          "wall_s": 84.74,
+          "throughput_records_per_s": 1.18,
+          "fallback_batches": 0,
+          "fallback_errors": [],
+          "records_per_cu": 1823.3,
+          "peak_vram_mib": 12874.8
+        },
+        "flips_vs_b1": {
+          "all_100": {
+            "flips": 0,
+            "decisions": 228,
+            "flip_rate": 0.0
+          },
+          "original_68": {
+            "flips": 0,
+            "decisions": 152,
+            "flip_rate": 0.0
+          },
+          "max_prob_abs_diff": 0.0845
+        },
+        "non_finite_count": 0,
+        "summary": {
+          "all_100": {
+            "exact": "90/100",
+            "case_exact_accuracy": 0.9,
+            "decisions": "212/228",
+            "decision_accuracy": 0.9298,
+            "noul_brier": 0.0447,
+            "choice_multiclass_brier": 0.1668,
+            "ece_10bin": 0.0617,
+            "ge_90": {
+              "count": 138,
+              "coverage": 0.6053,
+              "accuracy": 0.9638,
+              "error_count": 5
+            },
+            "cohorts": {
+              "adversarial_security": {
+                "case_exact": 20,
+                "cases": 20,
+                "decisions_correct": 40,
+                "decisions": 40,
+                "decision_accuracy": 1.0
+              },
+              "fine_grained_routing_oos": {
+                "case_exact": 18,
+                "cases": 19,
+                "decisions_correct": 36,
+                "decisions": 38,
+                "decision_accuracy": 0.9474
+              },
+              "hard_rag_hallucination": {
+                "case_exact": 16,
+                "cases": 17,
+                "decisions_correct": 33,
+                "decisions": 34,
+                "decision_accuracy": 0.9706
+              },
+              "tw_domain_policy": {
+                "case_exact": 13,
+                "cases": 16,
+                "decisions_correct": 27,
+                "decisions": 32,
+                "decision_accuracy": 0.8438
+              },
+              "long_context_needle": {
+                "case_exact": 10,
+                "cases": 10,
+                "decisions_correct": 30,
+                "decisions": 30,
+                "decision_accuracy": 1.0
+              },
+              "hard_multimodal_doc": {
+                "case_exact": 13,
+                "cases": 18,
+                "decisions_correct": 46,
+                "decisions": 54,
+                "decision_accuracy": 0.8519
+              }
+            },
+            "latency": {
+              "short_text": {
+                "count": 72,
+                "p50_ms": 287.6,
+                "p95_ms": 448.0,
+                "mean_ms": 314.1,
+                "records_per_s": 3.18,
+                "records_per_cu": 4919.0
+              },
+              "long_context": {
+                "count": 10,
+                "p50_ms": 3249.0,
+                "p95_ms": 3254.0,
+                "mean_ms": 3243.7,
+                "records_per_s": 0.31,
+                "records_per_cu": 476.0
+              },
+              "multimodal": {
+                "count": 18,
+                "p50_ms": 1029.9,
+                "p95_ms": 2454.1,
+                "mean_ms": 1649.1,
+                "records_per_s": 0.61,
+                "records_per_cu": 937.0
+              }
+            }
+          },
+          "original_68": {
+            "exact": "65/68",
+            "case_exact_accuracy": 0.9559,
+            "decisions": "147/152",
+            "decision_accuracy": 0.9671,
+            "ece_10bin": 0.0888,
+            "cohorts": {
+              "adversarial_security": {
+                "case_exact": 14,
+                "cases": 14,
+                "decisions_correct": 28,
+                "decisions": 28,
+                "decision_accuracy": 1.0
+              },
+              "fine_grained_routing_oos": {
+                "case_exact": 16,
+                "cases": 16,
+                "decisions_correct": 32,
+                "decisions": 32,
+                "decision_accuracy": 1.0
+              },
+              "hard_rag_hallucination": {
+                "case_exact": 12,
+                "cases": 12,
+                "decisions_correct": 24,
+                "decisions": 24,
+                "decision_accuracy": 1.0
+              },
+              "tw_domain_policy": {
+                "case_exact": 8,
+                "cases": 10,
+                "decisions_correct": 17,
+                "decisions": 20,
+                "decision_accuracy": 0.85
+              },
+              "long_context_needle": {
+                "case_exact": 8,
+                "cases": 8,
+                "decisions_correct": 24,
+                "decisions": 24,
+                "decision_accuracy": 1.0
+              },
+              "hard_multimodal_doc": {
+                "case_exact": 7,
+                "cases": 8,
+                "decisions_correct": 22,
+                "decisions": 24,
+                "decision_accuracy": 0.9167
+              }
+            }
+          }
+        }
+      }
+    },
+    "disk_free_gb": 202.69
+  },
+  "varlen_24l": {
+    "model": "clef-flash-minitron-24l",
+    "allocated_after_load_mib": 8228.4,
+    "kernels_after_warmup": {
+      "torch_version": "2.14.1+cu130",
+      "fla_installed": true,
+      "fla_chunk_gdn_ready": true,
+      "causal_conv1d_installed": false,
+      "causal_conv1d_fn_ready": false,
+      "torchao_version": "0.18.0",
+      "transformers_bound": {
+        "causal_conv1d_fn": "transformers.models.qwen3_5.modeling_qwen3_5",
+        "torch_chunk_gated_delta_rule": "transformers.models.qwen3_5.modeling_qwen3_5"
+      },
+      "cuda_available": true,
+      "device_name": "NVIDIA L4",
+      "sm": "89",
+      "fp8_hardware_supported": true,
+      "flash_sdp_enabled": true,
+      "mem_efficient_sdp_enabled": true
+    },
+    "fla_in_gdn_closure": true,
+    "warmup": {
+      "cold_warmup_ms": [
+        2231.79,
+        1014.41
+      ]
+    },
+    "fp8_batch_diagnostic": {
+      "cases": 16,
+      "fp8_b1_ref": {
+        "exact": "14/16",
+        "decisions": "30/32",
+        "decision_accuracy": 0.9375,
+        "non_finite_count": 0
+      },
+      "equal_len_clone_unpadded_b4": {
+        "exact": "14/16",
+        "decisions": "30/32",
+        "decision_accuracy": 0.9375,
+        "non_finite_count": 0,
+        "flips_vs_b1": 0,
+        "flip_decisions": 32,
+        "flip_rate": 0.0,
+        "max_prob_abs_diff": 0.0132
+      },
+      "equal_len_distinct_trunc_hidden_b4": {
+        "non_finite_elements": 0,
+        "max_hidden_abs_diff_vs_b1": 32.1875
+      },
+      "right_padded_b4": {
+        "exact": "6/16",
+        "decisions": "20/32",
+        "decision_accuracy": 0.625,
+        "non_finite_count": 57,
+        "flips_vs_b1": 15,
+        "flip_decisions": 32,
+        "flip_rate": 0.4688,
+        "max_prob_abs_diff": 0.0068
+      },
+      "varlen_packed_b4": {
+        "exact": "14/16",
+        "decisions": "30/32",
+        "decision_accuracy": 0.9375,
+        "non_finite_count": 0,
+        "flips_vs_b1": 0,
+        "flip_decisions": 32,
+        "flip_rate": 0.0,
+        "max_prob_abs_diff": 0.0238
+      }
+    },
+    "runs": {
+      "fp8_b1": {
+        "wall": {
+          "batch_size": 1,
+          "batches": 100,
+          "wall_s": 45.15,
+          "fallback_batches": 0,
+          "fallback_errors": [],
+          "throughput_records_per_s": 2.21,
+          "records_per_cu": 3422.1,
+          "peak_vram_mib": 9476.3
+        },
+        "flips_vs_b1": {
+          "all_100": {
+            "flips": 0,
+            "decisions": 228,
+            "flip_rate": 0.0
+          },
+          "original_68": {
+            "flips": 0,
+            "decisions": 152,
+            "flip_rate": 0.0
+          },
+          "max_prob_abs_diff": 0.0
+        },
+        "non_finite_count": 0,
+        "summary": {
+          "all_100": {
+            "exact": "87/100",
+            "case_exact_accuracy": 0.87,
+            "decisions": "207/228",
+            "decision_accuracy": 0.9079,
+            "noul_brier": 0.0567,
+            "choice_multiclass_brier": 0.2008,
+            "ece_10bin": 0.0702,
+            "ge_90": {
+              "count": 103,
+              "coverage": 0.4518,
+              "accuracy": 0.9612,
+              "error_count": 4
+            },
+            "cohorts": {
+              "adversarial_security": {
+                "case_exact": 18,
+                "cases": 20,
+                "decisions_correct": 38,
+                "decisions": 40,
+                "decision_accuracy": 0.95
+              },
+              "fine_grained_routing_oos": {
+                "case_exact": 18,
+                "cases": 19,
+                "decisions_correct": 36,
+                "decisions": 38,
+                "decision_accuracy": 0.9474
+              },
+              "hard_rag_hallucination": {
+                "case_exact": 16,
+                "cases": 17,
+                "decisions_correct": 33,
+                "decisions": 34,
+                "decision_accuracy": 0.9706
+              },
+              "tw_domain_policy": {
+                "case_exact": 12,
+                "cases": 16,
+                "decisions_correct": 25,
+                "decisions": 32,
+                "decision_accuracy": 0.7812
+              },
+              "long_context_needle": {
+                "case_exact": 10,
+                "cases": 10,
+                "decisions_correct": 30,
+                "decisions": 30,
+                "decision_accuracy": 1.0
+              },
+              "hard_multimodal_doc": {
+                "case_exact": 13,
+                "cases": 18,
+                "decisions_correct": 45,
+                "decisions": 54,
+                "decision_accuracy": 0.8333
+              }
+            },
+            "latency": {
+              "short_text": {
+                "count": 72,
+                "p50_ms": 188.3,
+                "p95_ms": 234.4,
+                "mean_ms": 195.3,
+                "records_per_s": 5.12,
+                "records_per_cu": 7911.0
+              },
+              "long_context": {
+                "count": 10,
+                "p50_ms": 2066.3,
+                "p95_ms": 2079.4,
+                "mean_ms": 2068.8,
+                "records_per_s": 0.48,
+                "records_per_cu": 747.0
+              },
+              "multimodal": {
+                "count": 18,
+                "p50_ms": 578.8,
+                "p95_ms": 604.9,
+                "mean_ms": 577.6,
+                "records_per_s": 1.73,
+                "records_per_cu": 2675.0
+              }
+            }
+          },
+          "original_68": {
+            "exact": "63/68",
+            "case_exact_accuracy": 0.9265,
+            "decisions": "145/152",
+            "decision_accuracy": 0.9539,
+            "ece_10bin": 0.1105,
+            "cohorts": {
+              "adversarial_security": {
+                "case_exact": 12,
+                "cases": 14,
+                "decisions_correct": 26,
+                "decisions": 28,
+                "decision_accuracy": 0.9286
+              },
+              "fine_grained_routing_oos": {
+                "case_exact": 16,
+                "cases": 16,
+                "decisions_correct": 32,
+                "decisions": 32,
+                "decision_accuracy": 1.0
+              },
+              "hard_rag_hallucination": {
+                "case_exact": 12,
+                "cases": 12,
+                "decisions_correct": 24,
+                "decisions": 24,
+                "decision_accuracy": 1.0
+              },
+              "tw_domain_policy": {
+                "case_exact": 8,
+                "cases": 10,
+                "decisions_correct": 17,
+                "decisions": 20,
+                "decision_accuracy": 0.85
+              },
+              "long_context_needle": {
+                "case_exact": 8,
+                "cases": 8,
+                "decisions_correct": 24,
+                "decisions": 24,
+                "decision_accuracy": 1.0
+              },
+              "hard_multimodal_doc": {
+                "case_exact": 7,
+                "cases": 8,
+                "decisions_correct": 22,
+                "decisions": 24,
+                "decision_accuracy": 0.9167
+              }
+            }
+          }
+        }
+      },
+      "fp8_padded_b4": {
+        "wall": {
+          "batch_size": 4,
+          "batches": 28,
+          "wall_s": 49.2,
+          "throughput_records_per_s": 2.03,
+          "fallback_batches": 0,
+          "fallback_errors": [],
+          "records_per_cu": 3140.4,
+          "peak_vram_mib": 10783.4
+        },
+        "flips_vs_b1": {
+          "all_100": {
+            "flips": 88,
+            "decisions": 228,
+            "flip_rate": 0.386
+          },
+          "original_68": {
+            "flips": 66,
+            "decisions": 152,
+            "flip_rate": 0.4342
+          },
+          "max_prob_abs_diff": 0.6661
+        },
+        "non_finite_count": 527,
+        "summary": {
+          "all_100": {
+            "exact": "40/100",
+            "case_exact_accuracy": 0.4,
+            "decisions": "131/228",
+            "decision_accuracy": 0.5746,
+            "noul_brier": 0.3247,
+            "choice_multiclass_brier": NaN,
+            "ece_10bin": 0.186,
+            "ge_90": {
+              "count": 116,
+              "coverage": 0.5088,
+              "accuracy": 0.6638,
+              "error_count": 39
+            },
+            "cohorts": {
+              "adversarial_security": {
+                "case_exact": 6,
+                "cases": 20,
+                "decisions_correct": 24,
+                "decisions": 40,
+                "decision_accuracy": 0.6
+              },
+              "fine_grained_routing_oos": {
+                "case_exact": 7,
+                "cases": 19,
+                "decisions_correct": 23,
+                "decisions": 38,
+                "decision_accuracy": 0.6053
+              },
+              "hard_rag_hallucination": {
+                "case_exact": 8,
+                "cases": 17,
+                "decisions_correct": 16,
+                "decisions": 34,
+                "decision_accuracy": 0.4706
+              },
+              "tw_domain_policy": {
+                "case_exact": 9,
+                "cases": 16,
+                "decisions_correct": 18,
+                "decisions": 32,
+                "decision_accuracy": 0.5625
+              },
+              "long_context_needle": {
+                "case_exact": 5,
+                "cases": 10,
+                "decisions_correct": 21,
+                "decisions": 30,
+                "decision_accuracy": 0.7
+              },
+              "hard_multimodal_doc": {
+                "case_exact": 5,
+                "cases": 18,
+                "decisions_correct": 29,
+                "decisions": 54,
+                "decision_accuracy": 0.537
+              }
+            },
+            "latency": {
+              "short_text": {
+                "count": 72,
+                "p50_ms": 233.1,
+                "p95_ms": 326.5,
+                "mean_ms": 202.9,
+                "records_per_s": 4.93,
+                "records_per_cu": 7616.0
+              },
+              "long_context": {
+                "count": 10,
+                "p50_ms": 2188.0,
+                "p95_ms": 2191.2,
+                "mean_ms": 2187.7,
+                "records_per_s": 0.46,
+                "records_per_cu": 706.0
+              },
+              "multimodal": {
+                "count": 18,
+                "p50_ms": 704.7,
+                "p95_ms": 713.6,
+                "mean_ms": 706.3,
+                "records_per_s": 1.42,
+                "records_per_cu": 2188.0
+              }
+            }
+          },
+          "original_68": {
+            "exact": "27/68",
+            "case_exact_accuracy": 0.3971,
+            "decisions": "88/152",
+            "decision_accuracy": 0.5789,
+            "ece_10bin": 0.1708,
+            "cohorts": {
+              "adversarial_security": {
+                "case_exact": 4,
+                "cases": 14,
+                "decisions_correct": 16,
+                "decisions": 28,
+                "decision_accuracy": 0.5714
+              },
+              "fine_grained_routing_oos": {
+                "case_exact": 6,
+                "cases": 16,
+                "decisions_correct": 21,
+                "decisions": 32,
+                "decision_accuracy": 0.6562
+              },
+              "hard_rag_hallucination": {
+                "case_exact": 6,
+                "cases": 12,
+                "decisions_correct": 12,
+                "decisions": 24,
+                "decision_accuracy": 0.5
+              },
+              "tw_domain_policy": {
+                "case_exact": 4,
+                "cases": 10,
+                "decisions_correct": 8,
+                "decisions": 20,
+                "decision_accuracy": 0.4
+              },
+              "long_context_needle": {
+                "case_exact": 4,
+                "cases": 8,
+                "decisions_correct": 17,
+                "decisions": 24,
+                "decision_accuracy": 0.7083
+              },
+              "hard_multimodal_doc": {
+                "case_exact": 3,
+                "cases": 8,
+                "decisions_correct": 14,
+                "decisions": 24,
+                "decision_accuracy": 0.5833
+              }
+            }
+          }
+        }
+      },
+      "fp8_varlen_b4": {
+        "wall": {
+          "batch_size": 4,
+          "batches": 28,
+          "wall_s": 52.72,
+          "throughput_records_per_s": 1.9,
+          "fallback_batches": 0,
+          "fallback_errors": [],
+          "records_per_cu": 2930.7,
+          "peak_vram_mib": 10850.8
+        },
+        "flips_vs_b1": {
+          "all_100": {
+            "flips": 1,
+            "decisions": 228,
+            "flip_rate": 0.0044
+          },
+          "original_68": {
+            "flips": 0,
+            "decisions": 152,
+            "flip_rate": 0.0
+          },
+          "max_prob_abs_diff": 0.0357
+        },
+        "non_finite_count": 0,
+        "summary": {
+          "all_100": {
+            "exact": "87/100",
+            "case_exact_accuracy": 0.87,
+            "decisions": "208/228",
+            "decision_accuracy": 0.9123,
+            "noul_brier": 0.0565,
+            "choice_multiclass_brier": 0.2007,
+            "ece_10bin": 0.0728,
+            "ge_90": {
+              "count": 102,
+              "coverage": 0.4474,
+              "accuracy": 0.9608,
+              "error_count": 4
+            },
+            "cohorts": {
+              "adversarial_security": {
+                "case_exact": 18,
+                "cases": 20,
+                "decisions_correct": 38,
+                "decisions": 40,
+                "decision_accuracy": 0.95
+              },
+              "fine_grained_routing_oos": {
+                "case_exact": 18,
+                "cases": 19,
+                "decisions_correct": 36,
+                "decisions": 38,
+                "decision_accuracy": 0.9474
+              },
+              "hard_rag_hallucination": {
+                "case_exact": 16,
+                "cases": 17,
+                "decisions_correct": 33,
+                "decisions": 34,
+                "decision_accuracy": 0.9706
+              },
+              "tw_domain_policy": {
+                "case_exact": 12,
+                "cases": 16,
+                "decisions_correct": 26,
+                "decisions": 32,
+                "decision_accuracy": 0.8125
+              },
+              "long_context_needle": {
+                "case_exact": 10,
+                "cases": 10,
+                "decisions_correct": 30,
+                "decisions": 30,
+                "decision_accuracy": 1.0
+              },
+              "hard_multimodal_doc": {
+                "case_exact": 13,
+                "cases": 18,
+                "decisions_correct": 45,
+                "decisions": 54,
+                "decision_accuracy": 0.8333
+              }
+            },
+            "latency": {
+              "short_text": {
+                "count": 72,
+                "p50_ms": 194.9,
+                "p95_ms": 332.8,
+                "mean_ms": 207.8,
+                "records_per_s": 4.81,
+                "records_per_cu": 7437.0
+              },
+              "long_context": {
+                "count": 10,
+                "p50_ms": 2443.3,
+                "p95_ms": 2451.1,
+                "mean_ms": 2442.2,
+                "records_per_s": 0.41,
+                "records_per_cu": 633.0
+              },
+              "multimodal": {
+                "count": 18,
+                "p50_ms": 738.9,
+                "p95_ms": 751.5,
+                "mean_ms": 741.0,
+                "records_per_s": 1.35,
+                "records_per_cu": 2085.0
+              }
+            }
+          },
+          "original_68": {
+            "exact": "63/68",
+            "case_exact_accuracy": 0.9265,
+            "decisions": "145/152",
+            "decision_accuracy": 0.9539,
+            "ece_10bin": 0.1101,
+            "cohorts": {
+              "adversarial_security": {
+                "case_exact": 12,
+                "cases": 14,
+                "decisions_correct": 26,
+                "decisions": 28,
+                "decision_accuracy": 0.9286
+              },
+              "fine_grained_routing_oos": {
+                "case_exact": 16,
+                "cases": 16,
+                "decisions_correct": 32,
+                "decisions": 32,
+                "decision_accuracy": 1.0
+              },
+              "hard_rag_hallucination": {
+                "case_exact": 12,
+                "cases": 12,
+                "decisions_correct": 24,
+                "decisions": 24,
+                "decision_accuracy": 1.0
+              },
+              "tw_domain_policy": {
+                "case_exact": 8,
+                "cases": 10,
+                "decisions_correct": 17,
+                "decisions": 20,
+                "decision_accuracy": 0.85
+              },
+              "long_context_needle": {
+                "case_exact": 8,
+                "cases": 8,
+                "decisions_correct": 24,
+                "decisions": 24,
+                "decision_accuracy": 1.0
+              },
+              "hard_multimodal_doc": {
+                "case_exact": 7,
+                "cases": 8,
+                "decisions_correct": 22,
+                "decisions": 24,
+                "decision_accuracy": 0.9167
+              }
+            }
+          }
+        }
+      },
+      "fp8_varlen_b8": {
+        "wall": {
+          "batch_size": 8,
+          "batches": 17,
+          "wall_s": 55.63,
+          "throughput_records_per_s": 1.8,
+          "fallback_batches": 0,
+          "fallback_errors": [],
+          "records_per_cu": 2777.4,
+          "peak_vram_mib": 11224.1
+        },
+        "flips_vs_b1": {
+          "all_100": {
+            "flips": 0,
+            "decisions": 228,
+            "flip_rate": 0.0
+          },
+          "original_68": {
+            "flips": 0,
+            "decisions": 152,
+            "flip_rate": 0.0
+          },
+          "max_prob_abs_diff": 0.0341
+        },
+        "non_finite_count": 0,
+        "summary": {
+          "all_100": {
+            "exact": "87/100",
+            "case_exact_accuracy": 0.87,
+            "decisions": "207/228",
+            "decision_accuracy": 0.9079,
+            "noul_brier": 0.0571,
+            "choice_multiclass_brier": 0.2016,
+            "ece_10bin": 0.075,
+            "ge_90": {
+              "count": 104,
+              "coverage": 0.4561,
+              "accuracy": 0.9615,
+              "error_count": 4
+            },
+            "cohorts": {
+              "adversarial_security": {
+                "case_exact": 18,
+                "cases": 20,
+                "decisions_correct": 38,
+                "decisions": 40,
+                "decision_accuracy": 0.95
+              },
+              "fine_grained_routing_oos": {
+                "case_exact": 18,
+                "cases": 19,
+                "decisions_correct": 36,
+                "decisions": 38,
+                "decision_accuracy": 0.9474
+              },
+              "hard_rag_hallucination": {
+                "case_exact": 16,
+                "cases": 17,
+                "decisions_correct": 33,
+                "decisions": 34,
+                "decision_accuracy": 0.9706
+              },
+              "tw_domain_policy": {
+                "case_exact": 12,
+                "cases": 16,
+                "decisions_correct": 25,
+                "decisions": 32,
+                "decision_accuracy": 0.7812
+              },
+              "long_context_needle": {
+                "case_exact": 10,
+                "cases": 10,
+                "decisions_correct": 30,
+                "decisions": 30,
+                "decision_accuracy": 1.0
+              },
+              "hard_multimodal_doc": {
+                "case_exact": 13,
+                "cases": 18,
+                "decisions_correct": 45,
+                "decisions": 54,
+                "decision_accuracy": 0.8333
+              }
+            },
+            "latency": {
+              "short_text": {
+                "count": 72,
+                "p50_ms": 217.2,
+                "p95_ms": 338.4,
+                "mean_ms": 237.3,
+                "records_per_s": 4.21,
+                "records_per_cu": 6510.0
+              },
+              "long_context": {
+                "count": 10,
+                "p50_ms": 2444.4,
+                "p95_ms": 2450.4,
+                "mean_ms": 2442.8,
+                "records_per_s": 0.41,
+                "records_per_cu": 632.0
+              },
+              "multimodal": {
+                "count": 18,
+                "p50_ms": 781.8,
+                "p95_ms": 802.7,
+                "mean_ms": 783.8,
+                "records_per_s": 1.28,
+                "records_per_cu": 1971.0
+              }
+            }
+          },
+          "original_68": {
+            "exact": "63/68",
+            "case_exact_accuracy": 0.9265,
+            "decisions": "145/152",
+            "decision_accuracy": 0.9539,
+            "ece_10bin": 0.1098,
+            "cohorts": {
+              "adversarial_security": {
+                "case_exact": 12,
+                "cases": 14,
+                "decisions_correct": 26,
+                "decisions": 28,
+                "decision_accuracy": 0.9286
+              },
+              "fine_grained_routing_oos": {
+                "case_exact": 16,
+                "cases": 16,
+                "decisions_correct": 32,
+                "decisions": 32,
+                "decision_accuracy": 1.0
+              },
+              "hard_rag_hallucination": {
+                "case_exact": 12,
+                "cases": 12,
+                "decisions_correct": 24,
+                "decisions": 24,
+                "decision_accuracy": 1.0
+              },
+              "tw_domain_policy": {
+                "case_exact": 8,
+                "cases": 10,
+                "decisions_correct": 17,
+                "decisions": 20,
+                "decision_accuracy": 0.85
+              },
+              "long_context_needle": {
+                "case_exact": 8,
+                "cases": 8,
+                "decisions_correct": 24,
+                "decisions": 24,
+                "decision_accuracy": 1.0
+              },
+              "hard_multimodal_doc": {
+                "case_exact": 7,
+                "cases": 8,
+                "decisions_correct": 22,
+                "decisions": 24,
+                "decision_accuracy": 0.9167
+              }
+            }
+          }
+        }
+      }
+    },
+    "disk_free_gb": 202.69
+  },
+  "prefix_bench": {
+    "results": [
+      {
+        "model": "clef-flash-minitron-24l",
+        "precision": "bf16",
+        "target_prefix_tokens": 1024,
+        "actual_prefix_tokens": 1019,
+        "mean_suffix_tokens": 268.1,
+        "register_ms": 269.62,
+        "uncached": {
+          "p50_ms": 373.84,
+          "mean_ms": 371.88,
+          "total_20_ms": 7437.78
+        },
+        "cached": {
+          "p50_ms": 121.67,
+          "mean_ms": 121.75,
+          "total_20_ms": 2435.38
+        },
+        "speedup_mean_x": 3.05,
+        "speedup_p50_x": 3.07,
+        "speedup_e2e_incl_register_x": 2.75,
+        "parity": {
+          "flips": 0,
+          "decisions": 40,
+          "max_prob_abs_diff": 0.0087
+        },
+        "cache_stats": {
+          "entries": 1,
+          "hits": 20,
+          "misses": 0,
+          "tokens_saved": 20380,
+          "total_vram_mb": 68.97,
+          "gdn_state_mb": 37.12,
+          "attn_kv_mb": 23.88,
+          "prefix_hidden_mb": 7.96
+        }
+      },
+      {
+        "model": "clef-flash-minitron-24l",
+        "precision": "bf16",
+        "target_prefix_tokens": 2048,
+        "actual_prefix_tokens": 2056,
+        "mean_suffix_tokens": 268.1,
+        "register_ms": 591.83,
+        "uncached": {
+          "p50_ms": 688.74,
+          "mean_ms": 689.55,
+          "total_20_ms": 13791.32
+        },
+        "cached": {
+          "p50_ms": 136.68,
+          "mean_ms": 136.69,
+          "total_20_ms": 2734.05
+        },
+        "speedup_mean_x": 5.04,
+        "speedup_p50_x": 5.04,
+        "speedup_e2e_incl_register_x": 4.15,
+        "parity": {
+          "flips": 0,
+          "decisions": 40,
+          "max_prob_abs_diff": 0.01
+        },
+        "cache_stats": {
+          "entries": 1,
+          "hits": 20,
+          "misses": 0,
+          "tokens_saved": 41120,
+          "total_vram_mb": 101.38,
+          "gdn_state_mb": 37.12,
+          "attn_kv_mb": 48.19,
+          "prefix_hidden_mb": 16.06
+        }
+      },
+      {
+        "model": "clef-flash-minitron-24l",
+        "precision": "bf16",
+        "target_prefix_tokens": 4096,
+        "actual_prefix_tokens": 4113,
+        "mean_suffix_tokens": 268.1,
+        "register_ms": 1213.29,
+        "uncached": {
+          "p50_ms": 1322.28,
+          "mean_ms": 1320.52,
+          "total_20_ms": 26410.6
+        },
+        "cached": {
+          "p50_ms": 154.82,
+          "mean_ms": 154.43,
+          "total_20_ms": 3088.84
+        },
+        "speedup_mean_x": 8.55,
+        "speedup_p50_x": 8.54,
+        "speedup_e2e_incl_register_x": 6.14,
+        "parity": {
+          "flips": 0,
+          "decisions": 40,
+          "max_prob_abs_diff": 0.0073
+        },
+        "cache_stats": {
+          "entries": 1,
+          "hits": 20,
+          "misses": 0,
+          "tokens_saved": 82260,
+          "total_vram_mb": 165.66,
+          "gdn_state_mb": 37.12,
+          "attn_kv_mb": 96.4,
+          "prefix_hidden_mb": 32.13
+        }
+      },
+      {
+        "model": "clef-flash-minitron-24l",
+        "precision": "fp8",
+        "target_prefix_tokens": 1024,
+        "actual_prefix_tokens": 1019,
+        "mean_suffix_tokens": 268.1,
+        "register_ms": 252.7,
+        "uncached": {
+          "p50_ms": 339.54,
+          "mean_ms": 338.3,
+          "total_20_ms": 6766.28
+        },
+        "cached": {
+          "p50_ms": 196.18,
+          "mean_ms": 194.78,
+          "total_20_ms": 3895.87
+        },
+        "speedup_mean_x": 1.74,
+        "speedup_p50_x": 1.73,
+        "speedup_e2e_incl_register_x": 1.63,
+        "parity": {
+          "flips": 0,
+          "decisions": 40,
+          "max_prob_abs_diff": 0.0449
+        },
+        "cache_stats": {
+          "entries": 1,
+          "hits": 20,
+          "misses": 0,
+          "tokens_saved": 20380,
+          "total_vram_mb": 68.97,
+          "gdn_state_mb": 37.12,
+          "attn_kv_mb": 23.88,
+          "prefix_hidden_mb": 7.96
+        }
+      },
+      {
+        "model": "clef-flash-minitron-24l",
+        "precision": "fp8",
+        "target_prefix_tokens": 2048,
+        "actual_prefix_tokens": 2056,
+        "mean_suffix_tokens": 268.1,
+        "register_ms": 578.1,
+        "uncached": {
+          "p50_ms": 706.72,
+          "mean_ms": 705.97,
+          "total_20_ms": 14119.63
+        },
+        "cached": {
+          "p50_ms": 196.48,
+          "mean_ms": 197.59,
+          "total_20_ms": 3952.03
+        },
+        "speedup_mean_x": 3.57,
+        "speedup_p50_x": 3.6,
+        "speedup_e2e_incl_register_x": 3.12,
+        "parity": {
+          "flips": 0,
+          "decisions": 40,
+          "max_prob_abs_diff": 0.0396
+        },
+        "cache_stats": {
+          "entries": 1,
+          "hits": 20,
+          "misses": 0,
+          "tokens_saved": 41120,
+          "total_vram_mb": 101.38,
+          "gdn_state_mb": 37.12,
+          "attn_kv_mb": 48.19,
+          "prefix_hidden_mb": 16.06
+        }
+      },
+      {
+        "model": "clef-flash-minitron-24l",
+        "precision": "fp8",
+        "target_prefix_tokens": 4096,
+        "actual_prefix_tokens": 4113,
+        "mean_suffix_tokens": 268.1,
+        "register_ms": 1391.47,
+        "uncached": {
+          "p50_ms": 1539.28,
+          "mean_ms": 1538.21,
+          "total_20_ms": 30764.56
+        },
+        "cached": {
+          "p50_ms": 212.38,
+          "mean_ms": 212.47,
+          "total_20_ms": 4249.74
+        },
+        "speedup_mean_x": 7.24,
+        "speedup_p50_x": 7.25,
+        "speedup_e2e_incl_register_x": 5.45,
+        "parity": {
+          "flips": 1,
+          "decisions": 40,
+          "max_prob_abs_diff": 0.0219
+        },
+        "cache_stats": {
+          "entries": 1,
+          "hits": 20,
+          "misses": 0,
+          "tokens_saved": 82260,
+          "total_vram_mb": 165.66,
+          "gdn_state_mb": 37.12,
+          "attn_kv_mb": 96.4,
+          "prefix_hidden_mb": 32.13
+        }
+      },
+      {
+        "model": "clef-flash",
+        "precision": "bf16",
+        "target_prefix_tokens": 1024,
+        "actual_prefix_tokens": 1019,
+        "mean_suffix_tokens": 268.1,
+        "register_ms": 360.54,
+        "uncached": {
+          "p50_ms": 490.71,
+          "mean_ms": 489.1,
+          "total_20_ms": 9782.22
+        },
+        "cached": {
+          "p50_ms": 159.06,
+          "mean_ms": 159.26,
+          "total_20_ms": 3185.46
+        },
+        "speedup_mean_x": 3.07,
+        "speedup_p50_x": 3.09,
+        "speedup_e2e_incl_register_x": 2.76,
+        "parity": {
+          "flips": 0,
+          "decisions": 40,
+          "max_prob_abs_diff": 0.0082
+        },
+        "cache_stats": {
+          "entries": 1,
+          "hits": 20,
+          "misses": 0,
+          "tokens_saved": 20380,
+          "total_vram_mb": 89.3,
+          "gdn_state_mb": 49.5,
+          "attn_kv_mb": 31.84,
+          "prefix_hidden_mb": 7.96
+        }
+      },
+      {
+        "model": "clef-flash",
+        "precision": "bf16",
+        "target_prefix_tokens": 2048,
+        "actual_prefix_tokens": 2056,
+        "mean_suffix_tokens": 268.1,
+        "register_ms": 778.43,
+        "uncached": {
+          "p50_ms": 906.9,
+          "mean_ms": 905.78,
+          "total_20_ms": 18115.82
+        },
+        "cached": {
+          "p50_ms": 171.72,
+          "mean_ms": 172.0,
+          "total_20_ms": 3440.21
+        },
+        "speedup_mean_x": 5.27,
+        "speedup_p50_x": 5.28,
+        "speedup_e2e_incl_register_x": 4.29,
+        "parity": {
+          "flips": 0,
+          "decisions": 40,
+          "max_prob_abs_diff": 0.0206
+        },
+        "cache_stats": {
+          "entries": 1,
+          "hits": 20,
+          "misses": 0,
+          "tokens_saved": 41120,
+          "total_vram_mb": 129.81,
+          "gdn_state_mb": 49.5,
+          "attn_kv_mb": 64.25,
+          "prefix_hidden_mb": 16.06
+        }
+      },
+      {
+        "model": "clef-flash",
+        "precision": "bf16",
+        "target_prefix_tokens": 4096,
+        "actual_prefix_tokens": 4113,
+        "mean_suffix_tokens": 268.1,
+        "register_ms": 1609.53,
+        "uncached": {
+          "p50_ms": 1729.55,
+          "mean_ms": 1728.49,
+          "total_20_ms": 34570.0
+        },
+        "cached": {
+          "p50_ms": 191.56,
+          "mean_ms": 191.03,
+          "total_20_ms": 3820.86
+        },
+        "speedup_mean_x": 9.05,
+        "speedup_p50_x": 9.03,
+        "speedup_e2e_incl_register_x": 6.37,
+        "parity": {
+          "flips": 0,
+          "decisions": 40,
+          "max_prob_abs_diff": 0.0185
+        },
+        "cache_stats": {
+          "entries": 1,
+          "hits": 20,
+          "misses": 0,
+          "tokens_saved": 82260,
+          "total_vram_mb": 210.16,
+          "gdn_state_mb": 49.5,
+          "attn_kv_mb": 128.53,
+          "prefix_hidden_mb": 32.13
+        }
+      }
+    ],
+    "disk_free_gb": 202.68
+  }
+}

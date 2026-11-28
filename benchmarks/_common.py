@@ -421,6 +421,7 @@ def run_batched_inference(
     calibrator: TemperatureCalibrator | None = None,
     model_alias: str = "clef",
     progress_prefix: str = "",
+    pack_varlen: bool | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Run token-budgeted batched inference over mixed text/long-context/multimodal cases."""
     if batch_size <= 1:
@@ -429,7 +430,7 @@ def run_batched_inference(
             records.append(run_single_case(model, processor, joint_mod, c, max_length=max_length, calibrator=calibrator, model_alias=model_alias))
             if progress_prefix and idx % 25 == 0:
                 print(f"[{progress_prefix}] b=1 {idx}/{len(cases)}", flush=True)
-        return records, {"batch_size": 1, "batches": len(cases), "wall_s": round(sum(r["latency_ms"] for r in records) / 1000.0, 2)}
+        return records, {"batch_size": 1, "batches": len(cases), "wall_s": round(sum(r["latency_ms"] for r in records) / 1000.0, 2), "fallback_batches": 0, "fallback_errors": []}
 
     # Sort short-to-long for tight padding efficiency, keep ID order on return, and cap long-context batching
     groups: list[list[dict[str, Any]]] = []
@@ -461,6 +462,7 @@ def run_batched_inference(
         groups.append(long_pool[idx : idx + lc_bs])
 
     by_id: dict[str, dict[str, Any]] = {}
+    fallback_errors: list[str] = []
     t_wall0 = time.perf_counter()
     for gi, grp in enumerate(groups, 1):
         reqs = [make_systemone_request(c, model_alias) for c in grp]
@@ -475,6 +477,7 @@ def run_batched_inference(
                 reqs,
                 max_length=max_length,
                 calibrator=calibrator,
+                pack_varlen=pack_varlen,
             )
             if torch.cuda.is_available():
                 torch.cuda.synchronize()
@@ -491,7 +494,8 @@ def run_batched_inference(
                     "input_tokens": resp.get("usage", {}).get("input_tokens"),
                     "response": resp,
                 }
-        except Exception:
+        except Exception as exc:
+            fallback_errors.append(f"batch_{gi}: {type(exc).__name__}: {exc}")
             # Automatic fallback to batch=1 on any single tight-memory batch
             for c in grp:
                 by_id[c["id"]] = run_single_case(
@@ -515,6 +519,8 @@ def run_batched_inference(
         "batches": len(groups),
         "wall_s": wall_s,
         "throughput_records_per_s": round(len(cases) / wall_s, 2) if wall_s > 0 else None,
+        "fallback_batches": len(fallback_errors),
+        "fallback_errors": fallback_errors[:10],
     }
 
 

@@ -23,6 +23,7 @@ ocr = ["rapidocr>=3.9.0", "onnxruntime>=1.20.0"]
 train = ["peft>=0.15.0", "bitsandbytes>=0.45.0"]
 fp8 = ["torchao>=0.16.0"]
 kernels = ["flash-linear-attention>=0.4.0"]
+server = ["fastapi>=0.115.0", "uvicorn>=0.32.0"]
 all = [
   "rapidocr>=3.9.0",
   "onnxruntime>=1.20.0",
@@ -30,7 +31,12 @@ all = [
   "bitsandbytes>=0.45.0",
   "torchao>=0.16.0",
   "flash-linear-attention>=0.4.0",
+  "fastapi>=0.115.0",
+  "uvicorn>=0.32.0",
 ]
+
+[project.scripts]
+clef-turbo-serve = "clef_turbo.server:main"
 
 [project.urls]
 Homepage = "https://github.com/zxzinn/clef-turbo"

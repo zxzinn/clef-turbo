@@ -25,6 +25,7 @@ from .head import (
     TemperatureCalibrator,
     drop_lm_head,
 )
+from .varlen import has_fp8_weights, varlen_forward_clef
 
 DEFAULT_FP8_EXCLUDE = (r"(^|\.)visual\.", r"(^|\.)lm_head$", r"(^|\.)mtp\.")
 
@@ -338,8 +339,10 @@ def systemone_batch(
     max_length: int = 16384,
     max_image_pixels: int | None = None,
     calibrator: TemperatureCalibrator | None = None,
+    pack_varlen: bool | None = None,
+    prefix_cache: Any = None,
 ) -> list[dict[str, Any]]:
-    """Run true batched SystemOne forward pass over 1..N requests cleanly."""
+    """Run true batched (optionally varlen-packed or prefix-cached) SystemOne forward pass."""
     if not requests:
         return []
 
@@ -363,8 +366,39 @@ def systemone_batch(
     if pad_id is None:
         pad_id = processor.tokenizer.eos_token_id or 0
     device = next(model.parameters()).device
-    batch = joint_mod.collate_records(encoded_records, pad_id, device)
-    batch_logits = model(batch)
+
+    use_varlen = (
+        len(encoded_records) > 1
+        and (has_fp8_weights(model.language_model) if pack_varlen is None else bool(pack_varlen))
+    )
+    if prefix_cache is not None and len(encoded_records) == 1:
+        batch_logits = [prefix_cache.forward_record(model, encoded_records[0], device=device)]
+    elif prefix_cache is not None:
+        # Prefix hits reuse cached conv/recurrent/KV states cleanly; remaining misses share varlen/padded batch
+        results_slot: list[list[torch.Tensor] | None] = [None] * len(encoded_records)
+        miss_indices: list[int] = []
+        miss_encs: list[Any] = []
+        for idx, enc in enumerate(encoded_records):
+            if not enc.media and prefix_cache.match_prefix(tuple(int(x) for x in enc.input_ids)) is not None:
+                results_slot[idx] = prefix_cache.forward_record(model, enc, device=device)
+            else:
+                miss_indices.append(idx)
+                miss_encs.append(enc)
+        if miss_encs:
+            if len(miss_encs) > 1 and use_varlen:
+                miss_logits = varlen_forward_clef(model, miss_encs, device=device)
+            elif len(miss_encs) == 1:
+                miss_logits = [prefix_cache.forward_record(model, miss_encs[0], device=device)]
+            else:
+                miss_logits = model(joint_mod.collate_records(miss_encs, pad_id, device))
+            for idx, ml in zip(miss_indices, miss_logits):
+                results_slot[idx] = ml
+        batch_logits = [r for r in results_slot if r is not None]
+    elif use_varlen:
+        batch_logits = varlen_forward_clef(model, encoded_records, device=device)
+    else:
+        batch = joint_mod.collate_records(encoded_records, pad_id, device)
+        batch_logits = model(batch)
 
     responses: list[dict[str, Any]] = []
     for req, enc, q_logits in zip(requests, encoded_records, batch_logits):
