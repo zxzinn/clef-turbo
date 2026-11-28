@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clef-turbo"
+version = "0.1.0"
+description = "Low-level runtime optimization, FP8 quantization, OCR deterministic prechecks, Minitron hybrid depth pruning, and confidence cascade for Cloudflare Clef decision models."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+dependencies = [
+  "torch>=2.6.0",
+  "transformers>=5.10.2",
+  "huggingface_hub>=0.28.0",
+  "safetensors>=0.4.5",
+  "pillow>=10.0.0",
+  "numpy>=1.26.0",
+]
+
+[project.optional-dependencies]
+ocr = ["rapidocr>=3.9.0", "onnxruntime>=1.20.0"]
+train = ["peft>=0.15.0", "bitsandbytes>=0.45.0"]
+fp8 = ["torchao>=0.16.0"]
+kernels = ["flash-linear-attention>=0.4.0"]
+all = [
+  "rapidocr>=3.9.0",
+  "onnxruntime>=1.20.0",
+  "peft>=0.15.0",
+  "bitsandbytes>=0.45.0",
+  "torchao>=0.16.0",
+  "flash-linear-attention>=0.4.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
