@@ -113,6 +113,17 @@ flowchart LR
 
 ---
 
+## Pretrained Hugging Face Weights (`zxzinn/clef-flash-minitron-24l`)
+
+A ready-to-run **`24`-layer (`7.68B` total parameters)** Hybrid-Aware Minitron `3:1` depth-pruned derivative of `Cloudflare/clef-flash` (`Apache-2.0`) distilled strictly on **unlabeled multi-domain teacher supervision** (`360` train / `60` unseen general validation across `noul`, `choice`, `score`, and multimodal PNGs — zero benchmark leakage):
+
+- **Hugging Face Model**: [zxzinn/clef-flash-minitron-24l](https://huggingface.co/zxzinn/clef-flash-minitron-24l)
+- **Measured on Colab `NVIDIA A100-SXM4-40GB`**:
+  - **Unseen General Validation Teacher Agreement (`60` cases / `172` questions)**: improved from `95.93%` (`165/172`, `mean_kl=0.03337`) pruned zero-shot to **`97.67%` (`168/172`, `mean_kl=0.00306`, `choice=60/60`)** in BF16 and **`98.26%` (`169/172`, `mean_kl=0.00298`, `8,249.4 MiB` VRAM)** in native per-row FP8 (`b=1`).
+  - **Strictly Out-of-Domain Zero-Shot Benchmark (`v4_ocr_hybrid`, zero benchmark labels seen)**: `all_100 = 87/100 (208/228)` and `original_68 = 63/68 (145/152)` in both BF16 (`13,183.7 MiB`, `ECE=0.0718`) and native FP8 (`8,249.4 MiB`, `ECE=0.0719`), cutting `ECE` nearly in half compared to unrecovered pruned zero-shot (`0.1331`).
+
+---
+
 ## Installation & Quickstart
 
 ```bash
@@ -190,11 +201,15 @@ python benchmarks/run_track1_runtime.py
 python benchmarks/run_track2ac_ft_cascade.py
 python benchmarks/run_track2b_minitron_prune.py
 
+# General-purpose unlabeled distillation + local CPU LoRA merge for Hugging Face release
+python benchmarks/distill_minitron_24l_general.py
+python benchmarks/merge_and_prepare_hf.py --bundle-dir /tmp/clef-adapter-bundle --out-dir /tmp/clef-hf-release/clef-flash-minitron-24l
+
 # Or bundle into a single standalone Colab runner script
 python benchmarks/pack_for_colab.py --script benchmarks/run_track1_runtime.py --out /tmp/packed_track1.py
 ```
 
-Raw result payloads from our Colab NVIDIA L4 runs are archived in [`benchmarks/results/`](benchmarks/results/).
+Raw result payloads from our Colab GPU runs are archived in [`benchmarks/results/`](benchmarks/results/).
 
 ## License
 

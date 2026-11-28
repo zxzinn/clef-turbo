@@ -113,6 +113,17 @@ flowchart LR
 
 ---
 
+## 預訓練開源權重（`zxzinn/clef-flash-minitron-24l`）
+
+已將透過 **無標註跨領域純教師蒸餾**（360 訓練 / 60 未見通用驗證，橫跨 `noul`、`choice`、`score` 與多模態單據圖檔且經 `assert_zero_leakage` 確認與評測集零重疊）之 **`24` 層（總參數量 `7.68B`）** Minitron `3:1` 剪枝衍生模型發布至 Hugging Face（`Apache-2.0`）：
+
+- **Hugging Face 模型庫**：[zxzinn/clef-flash-minitron-24l](https://huggingface.co/zxzinn/clef-flash-minitron-24l)
+- **Colab `NVIDIA A100-SXM4-40GB` 實測指標**：
+  - **未見跨領域教師決策一致率（`60` 筆 / `172` 問題）**：從剪枝零樣本 `95.93%`（`165/172`、`mean_kl=0.03337`）提升至 BF16 **`97.67%`（`168/172`、`mean_kl=0.00306`、`choice=60/60`）**，原生 per-row FP8（`b=1`）更達 **`98.26%`（`169/172`、`mean_kl=0.00298`、顯存 `8,249.4 MiB`）**。
+  - **完全零微調跨領域遷移（`v4_ocr_hybrid` 獨立 100 題 / 原 68 題基準，未接觸任何基準標籤）**：BF16（`13,183.7 MiB`、`ECE=0.0718`）與 FP8（`8,249.4 MiB`、`ECE=0.0719`）皆保持 `all_100 = 87/100 (208/228)` 與 `original_68 = 63/68 (145/152)`，相比未恢復零樣本（`ECE=0.1331`）校準誤差幾乎砍半。
+
+---
+
 ## 安裝與快速上手
 
 ```bash
@@ -190,11 +201,15 @@ python benchmarks/run_track1_runtime.py
 python benchmarks/run_track2ac_ft_cascade.py
 python benchmarks/run_track2b_minitron_prune.py
 
+# 無標註通用領域蒸餾 + 本機 CPU LoRA 合併發布腳本
+python benchmarks/distill_minitron_24l_general.py
+python benchmarks/merge_and_prepare_hf.py --bundle-dir /tmp/clef-adapter-bundle --out-dir /tmp/clef-hf-release/clef-flash-minitron-24l
+
 # 打包為單檔獨立執行腳本（適用於 Google Colab）
 python benchmarks/pack_for_colab.py --script benchmarks/run_track1_runtime.py --out /tmp/packed_track1.py
 ```
 
-Colab NVIDIA L4 完整實測原始 JSON 數據皆保留於 [`benchmarks/results/`](benchmarks/results/)。
+Colab GPU 完整實測原始 JSON 數據皆保留於 [`benchmarks/results/`](benchmarks/results/)。
 
 ## 授權條款
 
