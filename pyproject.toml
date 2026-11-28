@@ -32,5 +32,10 @@ all = [
   "flash-linear-attention>=0.4.0",
 ]
 
+[project.urls]
+Homepage = "https://github.com/zxzinn/clef-turbo"
+Repository = "https://github.com/zxzinn/clef-turbo"
+Issues = "https://github.com/zxzinn/clef-turbo/issues"
+
 [tool.setuptools.packages.find]
 where = ["src"]
